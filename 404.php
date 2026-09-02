@@ -34,6 +34,11 @@
                     <p><?php _eti('Not Found'); ?></p>
                 </div>
 
+                <!-- S.D.L.M text /-->
+                <p class="text-center mt10 ">
+                    L∴A∴ D∴E∴L∴L∴ M∴ के सदस्यों के लिये अभिगम
+                </p>
+
                 <!-- Message text /-->
                 <p class="text-center mt10 ">
                     <?php _eti('Apologies, but the page you requested could not be found. Perhaps searching will help.'); ?>
