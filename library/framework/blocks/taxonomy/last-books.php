@@ -8,7 +8,7 @@
  * Path:               /library/framework/blocks/taxonomy/
  * File name:          last-books.php
  * Description:        This file shows the last books in books collections, encyclopedia collection or genre taxonomy file.
- * Date:               15-03-2026
+ * Date:               02-09-2026
  */
 
 // Get genre image
@@ -91,7 +91,7 @@ if ($categoryId) {
               </div>
 
               <figcaption class="tb-card-blog-text">
-                <a href="<?php the_permalink(); ?>" rel="bookmark"><?php echo $name; ?></a>
+                <a href="<?php echo $link; ?>" rel="bookmark"><?php echo $name; ?></a>
                 <span class="tb-card-blog-text-paragraph-end"></span>
               </figcaption>
             </div>
@@ -103,7 +103,6 @@ if ($categoryId) {
       </div><!--/.row_-->
     </div><!--/.tb-box-->
   </section>
-  <!-- Content: Image and title on grid /-->
 
   <!-- Books, genres and multimedia -->
 <?php else: ?>
@@ -228,4 +227,3 @@ if ($categoryId) {
   <!-- Content: Image and title on grid /-->
 
 <?php endif; ?>
-<!-- Books, genres and multimedia /-->

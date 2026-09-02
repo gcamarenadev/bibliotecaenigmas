@@ -77,7 +77,7 @@ if (empty($getBookLink)) {
         </li>
 
         <!-- Get button /-->
-        <?php if ($isVisibleButton): ?>
+        <?php if (false): ?>
           <li>
             <a href="<?php echo $getBookLink; ?>"
                class="social-shopping-cart"
