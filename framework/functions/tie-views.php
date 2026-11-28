@@ -19,7 +19,7 @@ function tie_views( $text ='' , $postID ='' ){
         add_post_meta($postID, $count_key, 0 );
         $count = 0;
     }
-    return '<span class="post-views"><i class="fa fa-eye"></i>'.$count.' '.$text.'</span> ';
+    return '<span class="post-views"><i class="fa fa-eye"></i> '.$count.' '.$text.'</span> ';
 }
 
 // function to count views.

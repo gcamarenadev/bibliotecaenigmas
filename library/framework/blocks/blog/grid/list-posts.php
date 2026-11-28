@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Template Name:      Biblioteca Enigmas
  * Theme URI:          https://github.com/gcamarenaprog/bibliotecaenigmas
@@ -9,11 +8,8 @@
  * Path:               /library/framework/blocks/blog/grid/
  * File name:          list-posts.php
  * Description:        This file displays the table with the list of posts on the grid blog.
- * Date:               25-08-2025
+ * Date:               12-10-2026 :)
  */
-?>
-
-<?php
 
 echo do_shortcode('
     [wp-datatable id="table" fat="LEVEL"]
@@ -47,87 +43,107 @@ echo do_shortcode('
     [/wp-datatable]');
 
 $index = 0;
-
 ?>
 
-<!-- Title /-->
-<section>
-  <div class="tb-head">
-    <h1>= LISTA DE PUBLICACIONES =</h1>
-  </div>
-</section>
+  <section>
+    <div class="tb-main-block">
 
-<!-- Table /-->
-<section>
-  <div class="tb-box">
-    <table id="table" class="display compact" style="width:100%">
+      <!-- Folder box -->
+      <div class="tb-folder">
+        <span></span>
+      </div>
 
-      <thead>
-        <tr>
-          <th>#</th>
-          <th>TÍTULO</th>
-          <th>CATEGORÍA</th>
-          <th>FECHA</th>
-          <th>VISITAS</th>
-        </tr>
-      </thead>
+      <div class="tb-content">
 
-      <tbody>
+        <!-- Title -->
+        <h1 class="tb-h1-right">
+          <span class="tb-span-title">BÚSQUEDA RÁPIDA</span>
+        </h1>
 
-        <?php while ($wp_query->have_posts()): $wp_query->the_post(); ?>
+        <hr>
 
-          <?php
-          $numberOfLikes = get_post_meta($post->ID, 'tie_likes');
-          $numberOfLikes_ = $numberOfLikes[0] ?? 0;
+        <p> Esta herramienta permite la búsqueda en los datos de todas las publicaciones de la sección. Puede buscar
+          términos en el <strong>título, categoría, fecha y número de visitas.</strong></p>
 
-          $count_key = 'tie_views';
-          $count = get_post_meta($post->ID, $count_key, true);
-          $count = @number_format($count);
-          if (empty($count)) {
-            delete_post_meta($post->ID, $count_key);
-            add_post_meta($post->ID, $count_key, 0);
-            $count = 0;
-          }
-          ?>
+        <p>La búsqueda distingue entre <strong>"mayúsculas y minúsculas"</strong>, es decir, toma en cuenta los acentos,
+          mayúsculas, etc.; además, puede ordenar las columnas de manera <strong>ascendente</strong> y
+          <strong>descendente</strong>.</p>
 
-          <?php $index++; ?>
+        <hr/>
+        <p style="text-align: center;"><strong>Algunas columnas pueden estar ocultas; para mostrarlas, haga clic en el
+            botón "Ver columnas".</strong></p>
 
-          <tr>
-            <!-- # /-->
-            <td><?php echo " $index. "; ?></td>
+        <hr/>
 
-            <!-- Title /-->
-            <td><a href="<?php the_permalink(); ?>" rel="bookmark"> <?php the_title(); ?></a></td>
+        <!-- Table -->
+        <section>
+          <table id="table" class="display compact" style="width:100%">
 
-            <!-- Category /-->
-            <td> <?php echo the_category($separator = ', ', $parents = '', $post_id = false); ?> </td>
+            <thead>
+            <tr>
+              <th>#</th>
+              <th>TÍTULO</th>
+              <th>FECHA</th>
+              <th>VISITAS</th>
+            </tr>
+            </thead>
 
-            <!-- Date /-->
-            <td><?php the_time(get_option('date_format')); ?></td>
+            <tbody>
 
-            <!-- Views /-->
-            <td>
-              <?php echo '<span class="post-views"><i class="fa fa-eye"> </i> ' . $count . '</span> '; ?>
-            </td>
+            <?php while ($wp_query->have_posts()): $wp_query->the_post(); ?>
 
-          </tr>
+              <?php
+              $numberOfLikes = get_post_meta($post->ID, 'tie_likes');
+              $numberOfLikes_ = $numberOfLikes[0] ?? 0;
 
-        <?php endwhile; ?>
+              $count_key = 'tie_views';
+              $count = get_post_meta($post->ID, $count_key, true);
+              $count = @number_format($count);
+              if (empty($count)) {
+                delete_post_meta($post->ID, $count_key);
+                add_post_meta($post->ID, $count_key, 0);
+                $count = 0;
+              }
+              ?>
 
-      </tbody>
+              <?php $index++; ?>
 
-      <tfoot>
-        <tr>
-          <th>#</th>
-          <th>TÍTULO</th>
-          <th>CATEGORÍA</th>
-          <th>FECHA</th>
-          <th>VISITAS</th>
-        </tr>
-      </tfoot>
+              <tr>
+                <!-- # -->
+                <td><?php echo " $index. "; ?></td>
 
-    </table>
-  </div>
-</section>
+                <!-- Title -->
+                <td><a href="<?php the_permalink(); ?>" rel="bookmark"> <?php the_title(); ?></a></td>
+
+                <!-- Date -->
+                <td><?php the_time(get_option('date_format')); ?></td>
+
+                <!-- Views -->
+                <td>
+                  <?php echo '<span class="post-views"><i class="fa fa-eye"> </i> ' . $count . '</span> '; ?>
+                </td>
+
+              </tr>
+
+            <?php endwhile; ?>
+
+            </tbody>
+
+            <tfoot>
+            <tr>
+              <th>#</th>
+              <th>TÍTULO</th>
+              <th>FECHA</th>
+              <th>VISITAS</th>
+            </tr>
+            </tfoot>
+
+          </table>
+        </section>
+
+        <hr>
+      </div>
+    </div>
+  </section>
 
 <?php wp_reset_query(); ?>

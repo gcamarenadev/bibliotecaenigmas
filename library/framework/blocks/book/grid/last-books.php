@@ -8,36 +8,73 @@
  * Path:               /library/framework/blocks/book/grid/
  * File name:          last-books.php
  * Description:        This file displays last books section on the grid books.
- * Date:               03-02-2026
+ * Date:               22-11-2026 :)
  */
+
+global $block, $get_meta, $paged;
+wp_enqueue_script('tie-cycle');
+
+$arguments = array(
+    'post_type' => 'book',
+    'posts_per_page' => 24,
+    'paged' => $paged,
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'genre',
+            'field' => 'term_id',
+            'terms' => array(1523),
+            'operator' => 'NOT IN',
+        ),
+    ),
+);
+
+$wp_query = new WP_Query($arguments);
 ?>
 
-<section>
-  <div class="tb-head">
-    <h1>= ÚLTIMOS LIBROS =</h1>
-  </div>
-</section>
+  <!-- Content /-->
+  <div class="tb-main-block">
 
-<section>
-  <div class="tb-box">
-    <div class="row_">
+    <!-- Folder box -->
+    <div class="tb-folder">
+      <span></span>
+    </div>
 
-      <?php
-      $countBooks = 0;
-      if ($wp_query->have_posts()) : while ($wp_query->have_posts()) : $wp_query->the_post();
+    <div class="tb-content">
 
-        // Get data of the books
-        $fullTitle = get_the_title();
-        $title = getTitle($fullTitle);
+      <!-- Title /-->
+      <h1 class="tb-h1-right">
+        <span class="tb-span-title">
+          LIBROS</span>
+      </h1>
 
-        ?>
+      <hr>
 
-        <div class="col_-xxl-4 col_-xl-4  col_-md-4 col_-sm-6 col_xs-12 text-center">
-          <article>
+      <!-- Cards /-->
+      <div class="row_ g-2">
+
+        <?php if ($wp_query->have_posts()) : while ($wp_query->have_posts()) : $wp_query->the_post();
+
+          // Get data of the books
+          $titleAndSubtitle = get_the_title();
+          $title = getTitle($titleAndSubtitle);
+          $writer = get_the_term_list($post->ID, 'writer', '', ', ', '');
+          $text = __ti('Views');
+          $views = tie_views($text);
+
+          // Get genre
+          $genres = get_the_term_list($post->ID, 'genre', '', ', ', '');
+          if (empty($genres)) {
+            $genres = 'No asignado';
+          }
+          ?>
+
+          <!-- Card -->
+          <div class="col_-xxl-4 col_-xl-4 col_-md-4 col_-sm-12 col_xs-12 text-center">
             <div class="tb-card-book">
+
               <?php if (function_exists("has_post_thumbnail") && has_post_thumbnail()) : ?>
 
-                <!-- Cover book -->
+                <!-- Cover -->
                 <section>
                   <?php
                   $be_theme_check = get_post_meta($post->ID, 'be_theme_check', true);
@@ -58,62 +95,66 @@
               <?php endif; ?>
 
               <!-- Data -->
-              <section>
-                <div class="tb-card-book-data">
+              <div class="tb-card-book-data">
 
-                  <!-- Title -->
-                  <div class="tb-card-book-title">
-                    <a href="<?php the_permalink(); ?>" rel="bookmark">
-                      <?php echo $title; ?> <span class="tb-card-book-title-end"></span>
-                    </a>
-                  </div>
-
-                  <!-- Writer -->
-                  <div class="tb-card-book-writer">
-                    <?php $writer = get_the_term_list($post->ID, 'writer', '', ', ', '');
-                    echo $writer;
-                    ?>
-                    <span class="tb-card-book-writer-end "></span>
-                  </div>
-
-                  <!-- Excerpt -->
-                  <div class="tb-card-book-excerpt">
-                    <p> <?php the_excerpt(); ?></p>
-                    <span class="tb-card-book-excerpt-end"></span>
-                  </div>
-
+                <!-- Title -->
+                <div class="tb-card-book-title mt10 mb30">
+                  <a href="<?php the_permalink(); ?>" rel="bookmark">
+                    <?php echo $title; ?>
+                  </a>
                 </div>
-              </section>
 
+                <!-- Writer -->
+                <div class="tb-card-book-writer mb10">
+                  <?php echo $writer; ?>
+                </div>
+
+                <!-- Genres -->
+                <div class="tb-card-book-genres mb5">
+                  <?php echo $genres; ?>
+                </div>
+
+                <!-- Date /-->
+                <div class="tb-card-book-date-views mb5">
+                  <?php $date = tie_get_time(); ?>
+                </div>
+
+                <!-- Views /-->
+                <div class="tb-card-book-date-date mb5">
+                  <?php echo tie_views(); ?>
+                  <span><?php echo 'visitas'; ?></span>
+                </div>
+
+              </div><!--/tb-card-book-data-->
+
+            </div><!--/.tb-card-book-->
+          </div><!--/.cols-->
+
+        <?php endwhile; ?>
+
+          <!-- No books -->
+        <?php else : ?>
+
+          <!-- No posts /-->
+          <section>
+            <div class="col_-12">
+              <div class="row_">
+                <p class="text-center">No hay publicaciones.</p>
+              </div>
             </div>
-          </article><!--/.card-->
-        </div><!--/.cols-->
+          </section>
 
-        <?php $countBooks++; ?>
+        <?php endif ?>
 
-      <?php endwhile; ?>
+        <div class="col_-12"></div>
 
-        <!-- No books -->
-      <?php else : ?>
+      </div><!--./row_-->
 
-        <!-- No more posts /-->
-        <div class="col_-12">
-          <div class="row_">
-            <p class="text-center">No hay publicaciones.</p>
-          </div>
-        </div>
+      <hr>
 
-      <?php endif ?>
+    </div><!--/.tb-content-->
+  </div><!--/.tb-main-->
 
-    </div><!--/.row_-->
-  </div><!--/.tb-box-->
-
-  <section>
-    <div class="row_">
-      <!-- Pagination /-->
-      <?php if ($wp_query->max_num_pages > 1)
-        tie_pagenavi(); ?>
-    </div>
-  </section>
-
-</section>
+  <!-- Pagination /-->
+<?php if ($wp_query->max_num_pages > 1)
+  tie_pagenavi(); ?>

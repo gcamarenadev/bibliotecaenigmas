@@ -1,4 +1,4 @@
-<?php
+<?php global $paged;
 /**
  * Template Name:     Biblioteca Enigmas - Home Books Grid Page
  * Theme URI:         https://github.com/gcamarenaprog/bibliotecaenigmas
@@ -8,9 +8,10 @@
  * Path:              root
  * File name:         template-be-books-grid.php
  * Description:       This file show home book grid page.
- * Date:              15-03-2026
+ * Date:              05-10-2026 :)
  */
 ?>
+
 
 <?php get_header(); ?>
 <?php tie_breadcrumbs(); ?>
@@ -20,40 +21,19 @@
   <div class="content"><?php get_template_part('framework/parts/not-found'); ?></div>
 <?php endif; ?>
 
-<?php
-global $block, $get_meta;
-wp_enqueue_script('tie-cycle');
+  <section>
+    <div class="content">
 
-$arguments = array(
-  'post_type' => 'book',
-  'posts_per_page' => 24,
-  'paged' => $paged,
-  'tax_query' => array(
-    array(
-      'taxonomy' => 'genre',
-      'field'    => 'term_id',
-      'terms'    => array(1523),
-      'operator' => 'NOT IN',
-    ),
-  ),
-);
+      <!-- Welcome /-->
+      <?php get_template_part('library/framework/blocks/book/grid/welcome'); ?>
 
-$wp_query = new WP_Query($arguments);
-?>
+      <!-- Blockquote day /-->
+      <?php get_template_part('library/framework/blocks/common/blockquote-day'); ?>
 
-<section>
-  <div class="content">
+      <!-- Books grid /-->
+      <?php get_template_part('library/framework/blocks/book/grid/last-books'); ?>
 
-    <!-- Welcome /-->
-    <?php get_template_part('library/framework/blocks/book/grid/welcome'); ?>
-
-    <!-- Blockquote day /-->
-    <?php get_template_part('library/framework/blocks/common/blockquote-day'); ?>
-
-    <!-- Books grid /-->
-    <?php get_template_part('library/framework/blocks/book/grid/last-books'); ?>
-
-  </div><!--./content-->
-</section>
+    </div><!--./content-->
+  </section>
 
 <?php get_footer(); ?>

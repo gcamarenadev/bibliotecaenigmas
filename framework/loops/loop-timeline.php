@@ -8,14 +8,23 @@
  * Path:               /framework/loops/
  * File name:          loop-timeline.php
  * Description:        This loop timeline file.
- * Date:               16-04-2026
+ * Date:               30-09-2026 :)
  */
 
 global $post;
 ?>
 
-<div class="post-listing archive-box mb0">
+<div class="post-listing archive-box">
   <div class="post-inner">
+
+    <!-- Title /-->
+    <h1 class="tb-h1-search">
+      <span class="tb-span-title">
+        <?php echo 'Los siguientes resultados contienen el texto buscado: '; ?>
+        <b> <?php echo get_search_query(); ?> </b>
+      </span>
+    </h1>
+
     <div class="timeline-contents timeline-archive pt-30 mt10">
 
       <?php $timeline_time = ''; ?>
@@ -51,51 +60,15 @@ global $post;
 
             <?php $postType = get_post_type(); ?>
 
-            <!--Title-->
+            <!-- Blog -->
             <?php if ($postType == 'post'): ?>
 
-              <!--Title blog-->
+              <!--Title -->
               <h2 class="post-box-title">
                 <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
               </h2>
 
-            <?php else : ?>
-
-              <?php
-              # Get data from the book
-              $fullTitle = get_the_title();
-              ?>
-
-              <?php if (str_contains($fullTitle, '|')): ?>
-
-                <?php
-                $titleBook = getTitle($fullTitle);
-                $subtitleBook = getSubtitle($fullTitle);
-                ?>
-                <!-- Title /-->
-                <h2 class="post-box-title">
-                  <a href="<?php the_permalink(); ?>"><?php echo $titleBook; ?></a>
-                </h2>
-
-                <h2 class="post-box-title"
-                    style="margin-top: -13px; padding: 0; font-size: 12px;">
-                  <a href="<?php the_permalink(); ?>"><?php echo $subtitleBook; ?></a>
-                </h2>
-
-              <?php else: ?>
-
-                <h2 class="post-box-title">
-                  <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-                </h2>
-              <?php endif; ?>
-
-            <?php endif; ?>
-
-            <!--If It has post thumbnail-->
-            <?php if (function_exists("has_post_thumbnail") && has_post_thumbnail()) : ?>
-
-              <!--Image post-->
-              <?php if ($postType == 'post') : ?>
+              <?php if (function_exists("has_post_thumbnail") && has_post_thumbnail()) : ?>
 
                 <?php
                 $category = get_the_category();
@@ -108,22 +81,58 @@ global $post;
                   $tieIcon = 'tie_author';
                 } else if (str_contains($categoryParents, 'Cuentos del autor')) {
                   $tieIcon = 'tie_story';
+                } else if (str_contains($categoryParents, 'México forteano')) {
+                  $tieIcon = 'tie_flag';
                 }
 
                 ?>
 
-                <div class="post-thumbnail <?php echo $tieIcon; ?> mr10">
+                <!--Image-->
+                <div class="post-thumbnail <?php echo $tieIcon; ?> mr10 post-thumbnail-timeline">
                   <a href="<?php the_permalink(); ?>">
-
                     <img src="<?php echo tie_thumb_src('tie-medium'); ?>"
                          alt=""
+                         style="width: 194px !important;"
                          class="tie-appear">
                     <span class="fa overlay-icon"></span>
                   </a>
                 </div>
 
-                <!--Image book-->
-              <?php elseif ($postType == 'book') : ?>
+              <?php endif; ?>
+
+              <!-- Books -->
+            <?php else: ?>
+
+              <?php
+              # Get data from the book
+              $fullTitle = get_the_title();
+              $subtitleBookFlag = false;
+              if (str_contains($fullTitle, '|')) {
+                $titleBook = getTitle($fullTitle);
+                $subtitleBook = getSubtitle($fullTitle);
+                $subtitleBookFlag = true;
+              } else {
+                $titleBook = $fullTitle;
+              }
+              ?>
+
+              <!-- Title -->
+              <h2 class="post-box-title">
+                <a href="<?php the_permalink(); ?>"><?php echo $titleBook; ?></a>
+              </h2>
+
+              <?php if ($subtitleBookFlag): ?>
+
+                <!-- Subtitle -->
+                <h2 class="post-box-title"
+                    style="margin-top: -13px; padding: 0; font-size: 1em;">
+                  <a href="<?php the_permalink(); ?>"><?php echo $subtitleBook; ?></a>
+                </h2>
+
+              <?php endif; ?>
+
+              <!-- Image -->
+              <?php if (function_exists("has_post_thumbnail") && has_post_thumbnail()) : ?>
 
                 <?php
 
@@ -150,34 +159,32 @@ global $post;
                 }
                 ?>
 
-                <div class=" post-thumbnail mr10  <?php echo $classCodeTie; ?> tie-appear">
-
-                  <!--Image-->
+                <!--Image-->
+                <div class=" post-thumbnail mr10  <?php echo $classCodeTie; ?> tie-appear post-thumbnail-timeline">
                   <a href="<?php the_permalink(); ?>" title="<?php the_title_attribute(); ?>">
                     <img src="<?php echo tie_thumb_src('tie-library_widget'); ?>"
                          alt=""
+                         style="width: 66px !important;"
                          class="tie-appear">
                     <span class="fa overlay-icon"></span>
                   </a>
-
                 </div>
 
               <?php endif; ?>
-
             <?php endif; ?>
 
-            <!--Excerpt-->
-            <div class="entry"><p><?php tie_excerpt() ?></p></div>
+            <!-- Excerpt -->
+            <div class="entry">
+              <p style="font-size:1em;"><?php tie_excerpt() ?></p>
+            </div>
 
-            <!--Social and share-->
+            <!-- Social and share -->
             <?php if (tie_get_option('archives_socail'))
               get_template_part('framework/parts/share'); ?>
 
-          </div>
-
+          </div><!--/.timeline-content-->
           <div class="clear"></div>
-
-        </li>
+        </li><!--/.timeline-post-->
 
         <?php endwhile; ?>
 
@@ -186,5 +193,6 @@ global $post;
       <div class="clear"></div>
 
     </div>
-  </div>
-</div>
+
+  </div><!--/.post-inner-->
+</div><!--/.post-listing-->

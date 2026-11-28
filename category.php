@@ -1,37 +1,55 @@
 <?php
-/*
-  Template: 			Biblioteca Enigmas
-  Author: 				Guillermo Camarena
-  Section: 				Blog / Category
-  File name: 			category.php
-  Date: 					04-06-2025
-  Description: 		This file shows scroll and slider of the categories.
-  Note:           Refactored
-  */
+/**
+ *  Template Name:      Biblioteca Enigmas
+ *  Theme URI:          https://github.com/gcamarenaprog/bibliotecaenigmas
+ *  Description Theme:  Sahifa theme personalized for bibliotecaenigmas.com website!
+ *  Author:             Guillermo Camarena
+ *  Author URL:         http://gcamarenaprog.com
+ *  File name:          category.php
+ *  Description:        This file displays the category on the grid blog.
+ *  Date:               12-10-2026 :)
+ */
 ?>
 
 <?php get_header(); ?>
 <?php tie_breadcrumbs(); ?>
-<?php tie_setPostViews(); ?>
 
 <?php
-
 $term = get_queried_object();
-$slug =  $term->slug;
+$slug = $term->slug;
 
 if ($slug === "blog-forteano" || $slug === "blog-del-autor" || $slug === "cuentos-del-autor") {
+  $slug = true;
+} else {
   $slug = false;
 }
+?>
 
 
-
-if ($slug): ?>
+<?php if ($slug): ?>  <!-- Home blog -->
 
   <section>
     <div id="main-content" class="container full-width">
-      
+
+      <!-- Welcome /-->
+      <?php get_template_part('library/framework/blocks/blog/grid/welcome'); ?>
+
+      <!-- Blockquote day /-->
+      <?php get_template_part('library/framework/blocks/common/blockquote-day'); ?>
+
+      <!-- Last news /-->
+      <?php get_template_part('library/framework/blocks/blog/grid/last-posts'); ?>
+
+    </div>
+  </section>
+
+<?php else: ?>  <!-- Categories blog -->
+
+  <section>
+    <div id="main-content" class="container full-width">
+
       <!-- Information /-->
-      <?php get_template_part('library/framework/blocks/blog/grid/information'); ?>
+      <?php get_template_part('library/framework/blocks/blog/grid/welcome'); ?>
 
       <!-- Blockquote day /-->
       <?php get_template_part('library/framework/blocks/common/blockquote-day'); ?>
@@ -45,22 +63,6 @@ if ($slug): ?>
     </div>
   </section>
 
-<?php else: ?>
-
-  <section>
-    <div id="main-content" class="container full-width">
-
-      <!-- Welcome /-->
-      <?php get_template_part('library/framework/blocks/blog/grid/information'); ?>
-
-      <!-- Blockquote day /-->
-      <?php get_template_part('library/framework/blocks/common/blockquote-day'); ?>
-
-      <!-- Last news /-->
-      <?php get_template_part('library/framework/blocks/blog/grid/last-posts'); ?>
-
-    </div>
-  </section>
 
 <?php endif; ?>
 

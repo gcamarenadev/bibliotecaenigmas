@@ -8,8 +8,8 @@
    * Path:               library/framework/blocks/book/maps
    * File name:          multimedia-map.php
    * Description:        This file shows the multimedia map page.
-   * Date:               22-11-2025
-   */
+   * Date:               04-10-2026 :)
+ */
 ?>
 
 <div class="sitemap-col ml20">

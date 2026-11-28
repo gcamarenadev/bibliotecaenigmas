@@ -1,6 +1,11 @@
 <?php get_header(); ?>
 	<div class="content">
 		<?php tie_breadcrumbs() ?>
+
+    <?php
+    $object = get_queried_object(); // No delete
+    echo $object->taxonomy;
+    ?>
 		
 		<div class="page-head">
 			<?php if ( have_posts() ) the_post(); ?>
@@ -11,7 +16,12 @@
 					<?php printf( __ti( 'Monthly Archives: <span>%s</span>' ), get_the_date( 'F Y' ) ); ?>
 				<?php elseif ( is_year() ) : ?>
 					<?php printf( __ti( 'Yearly Archives: <span>%s</span>' ), get_the_date( 'Y' ) ); ?>
+        <?php elseif (  $object->taxonomy === 'doc_tag'     ) : ?>
+          <?php echo 'Categorías'; ?>
 				<?php else : ?>
+
+
+
 					<?php _eti( 'Blog Archives' ); ?>
 				<?php endif; ?>
 			</h2>

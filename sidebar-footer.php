@@ -3,7 +3,9 @@ $footer_widgets = tie_get_option('footer_widgets') ? tie_get_option('footer_widg
 if (tie_get_option('footer_widgets_enable')): ?>
   <footer id="theme-footer">
     <div id="footer-widget-area" class="footer-1c"
-         style=" text-align: center; font-size: 1.20em;">
+         style=" text-align: center !important;
+         font-size: 1.20em !important;
+         font-weight: normal !important;">
       Desde el <span title="Desde  el 9 de mayo de 2016" style=" color: #fff;">9 de mayo de 2016</span>
     </div>
     <div id="footer-widget-area" class="<?php echo $footer_widgets ?>">

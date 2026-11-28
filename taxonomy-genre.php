@@ -1,24 +1,25 @@
 <?php
-/*
-  Template Name: 	Biblioteca Enigmas - Genre Taxonomy
-  writer: 				Guillermo Camarena
-  Section: 				Library
-  File name: 			taxonomy-genre.php
-  Date: 					31-05-2025
-  Description: 		This file show the genre taxonomy.
-  Note:           Refactored
-  */
+/**
+ * Template Name:     Biblioteca Enigmas - Genre Taxonomy
+ * Theme URI:         https://github.com/gcamarenaprog/bibliotecaenigmas
+ * Description Theme: Sahifa theme personalized for bibliotecaenigmas.com website!
+ * Author:            Guillermo Camarena
+ * Author URL:        http://gcamarenaprog.com
+ * Path:              /library/
+ * File name:         taxonomy-genre.php
+ * Description:       This file show the genre taxonomy.
+ * Date:              05-10-2026 :)
+ */
 ?>
-
 
 <?php get_header(); ?>
 <?php tie_breadcrumbs(); ?>
 
-<!-- PHP code /-->
+<!-- Query code /-->
 <?php get_template_part('library/framework/blocks/taxonomy/query'); ?>
 
 <!-- Welcome message /-->
-<?php get_template_part('library/framework/blocks/taxonomy/description'); ?>
+<?php get_template_part('library/framework/blocks/taxonomy/welcome'); ?>
 
 <!-- Blockquote day /-->
 <?php get_template_part('library/framework/blocks/common/blockquote-day'); ?>

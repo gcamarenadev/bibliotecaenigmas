@@ -8,11 +8,9 @@
  * Path:               /library/framework/blocks/blog/single/
  * File name:          related.php
  * Description:        This file contains the related section of a blog post page.
- * Date:               16-04-2026
+ * Date:               19-10-2026 :)
  */
-?>
 
-<?php
 global $get_meta, $post, $do_not_duplicate;
 
 if ((tie_get_option('related') && empty($get_meta["tie_hide_related"][0])) || (isset($get_meta["tie_hide_related"][0]) && $get_meta["tie_hide_related"][0] == 'no')):
@@ -50,53 +48,63 @@ if ((tie_get_option('related') && empty($get_meta["tie_hide_related"][0])) || (i
       $tieIcon = 'tie_author';
     } else if (str_contains($parentCategories, 'Cuentos del autor')) {
       $tieIcon = 'tie_story';
+    } else if (str_contains($parentCategories, 'México forteano')) {
+      $tieIcon = 'tie_flag';
     }
     ?>
 
-    <!--Title-->
     <section>
-      <div class="tb-head">
-        <h1>= Publicaciones relacionadas =</h1>
-      </div>
-    </section>
+      <div class="tb-main-block">
 
-    <!--Content-->
-    <section>
-      <div class="tb-box">
-        <div class="tb-blog-related-flex">
-          <div class="row_">
+        <!-- Folder box -->
+        <div class="tb-folder">
+          <span></span>
+        </div>
+
+        <!-- Content box -->
+        <div class="tb-content">
+
+          <!-- Title -->
+          <h1 class="tb-h1-left">
+            <span class="tb-span-title">RELACIONADOS</span>
+          </h1>
+
+          <hr>
+
+          <!-- Cards -->
+          <div class="row_ g-2">
 
             <?php while ($related_query->have_posts()) : $related_query->the_post();
               $do_not_duplicate[] = get_the_ID(); ?>
 
-              <div class="col_-xxl-4 col_-xl-4 col_-md-4 col_-sm-4 col_-4 text-center">
+              <div class="col_-xxl-4 col_-xl-4 col_-md-4  col_-sm-4 text-center">
+                <div class="tb-card-blog">
 
-                <!--Thumbnail-->
-                <div class="tb-blog-related-item">
-                  <div class="post-thumbnail <?php echo $tieIcon; ?> tb-blog-related-item-thumbnail tie-appear">
-                    <a href="<?php the_permalink(); ?>" rel="bookmark">
+                  <!-- Image /-->
+                  <div class=" post-thumbnail <?php echo $tieIcon; ?> tb-card-blog-thumbnail tie-appear">
+                    <a href="<?php the_permalink(); ?>" rel="bookmark" title="Ir a la publicación">
                       <?php the_post_thumbnail(); ?>
-                      <li class="fa overlay-icon tb-card-blog-overlay-icon "></li>
+                      <li class="fa overlay-icon tb-card-blog-overlay-icon"></li>
                     </a>
                   </div>
-                </div>
 
-                <!--Title-->
-                <div class="tb-blog-related-item-title">
-                  <a href="<?php the_permalink(); ?>"
-                     rel="bookmark"><?php the_title() ?>
-                    <span class='tb-blog-related-paragraph-end'></span>
-                  </a>
-                </div>
+                  <!-- Title -->
+                  <div class="tb-card-related-title pt15 mb0" title="Ir a la publicación">
+                    <a href="<?php the_permalink(); ?>" rel="bookmark"><?php the_title() ?></a>
+                  </div>
 
-              </div><!--/.cols-->
+                </div><!--/.tb-card-blog-->
+              </div><!--/.col-->
 
             <?php endwhile; ?>
             <div class="clear"></div>
 
           </div><!--/.row-->
-        </div><!--/.tb-blog-related-flex-->
-      </div><!--/.tb-box-->
+
+          <hr>
+
+        </div><!--/.tb-content-->
+      </div><!--/.tb-main-block-->
     </section>
 
     <div class="clear"></div>

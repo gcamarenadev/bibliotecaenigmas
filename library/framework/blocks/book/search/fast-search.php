@@ -30,7 +30,7 @@ columnControl: ["order", ["orderAsc", "orderDesc", "search"]],
   },
   columnDefs: [
     { "orderable": false, "targets": [0, 7, 8] },
-    { "targets": [6, 7, 8, 9, 10, 11], visible: false },
+    { "targets": [5, 6, 7, 8, 9, 10], visible: false },
   ],
   language: {
     "search":     "Buscar",
@@ -82,7 +82,6 @@ $index = 0;
                 <th>SUBTÍTULO</th>
                 <th>AUTOR</th>
                 <th>EDITORIAL</th>
-                <th>GÉNERO</th>
                 <th>AÑO</th>
                 <th>PAÍS</th>
                 <th>PÁGINAS</th>
@@ -128,9 +127,6 @@ $index = 0;
                     <!-- Editorial /-->
                     <td><?php echo get_the_term_list($post->ID, 'editorial', '', ', ', ''); ?></td>
 
-                    <!-- Genre /-->
-                    <td><?php echo get_the_term_list($post->ID, 'genre', '', ', ', ''); ?></td>
-
                     <!-- Year /-->
                     <td><?php echo get_post_meta($post->ID, 'be_theme_year', true); ?></td>
 
@@ -162,7 +158,6 @@ $index = 0;
                 <th>SUBTÍTULO</th>
                 <th>AUTOR</th>
                 <th>EDITORIAL</th>
-                <th>GÉNERO</th>
                 <th>AÑO</th>
                 <th>PAÍS</th>
                 <th>PÁGINAS</th>

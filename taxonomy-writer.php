@@ -1,13 +1,15 @@
 <?php
-/*
-  Template Name: 	Biblioteca Enigmas - Writer Taxonomy
-  writer: 				Guillermo Camarena
-  Section: 				Library
-  File name: 			taxonomy-writer.php
-  Date: 					17-05-2024
-  Description: 		This file show the writer taxonomy
-  Note:           Refactored
-  */
+/**
+ * Template Name:     Biblioteca Enigmas - Writer Taxonomy
+ * Theme URI:         https://github.com/gcamarenaprog/bibliotecaenigmas
+ * Description Theme: Sahifa theme personalized for bibliotecaenigmas.com website!
+ * Author:            Guillermo Camarena
+ * Author URL:        http://gcamarenaprog.com
+ * Path:              /library/
+ * File name:         taxonomy-writer.php
+ * Description:       This file show the writer taxonomy.
+ * Date:              05-10-2026 :)
+ */
 ?>
 
 <?php get_header(); ?>

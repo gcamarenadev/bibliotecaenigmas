@@ -8,20 +8,17 @@
  * Path:               /library/framework/blocks/blog/single/
  * File name:          navigation.php
  * Description:        This file contains the navigation section of a blog post page.
- * Date:               16-04-2026
+ * Date:               19-10-2026 :)
  */
-?>
 
-<?php
 $previousPost = get_previous_post(true);
 $nextPost = get_next_post(true);
 ?>
 
-
 <section>
-  <div class="post-navigation">
+  <div class="post-navigation mb35" style="margin-top: -10px;">
 
-    <!--Next post link-->
+    <!-- Next post link -->
     <?php if (!empty($nextPost)): ?>
       <div class="post-next">
         <a href="<?php echo get_permalink($nextPost->ID) ?>">
@@ -29,10 +26,10 @@ $nextPost = get_next_post(true);
           <?php echo $nextPost->post_title ?>
         </a>
         <br>
-      </div>
+      </div><!--/.post-next-->
     <?php endif; ?>
 
-    <!--Previous post link-->
+    <!-- Previous post link -->
     <?php if (!empty($previousPost)): ?>
       <div class="post-previous">
         <a href="<?php echo get_permalink($previousPost->ID); ?>">
@@ -40,9 +37,9 @@ $nextPost = get_next_post(true);
           <?php echo $previousPost->post_title; ?>
         </a>
         <br>
-      </div>
+      </div><!--/.post-previous-->
     <?php endif; ?>
 
-  </div>
+  </div><!--/.post-navigation-->
 </section>
 

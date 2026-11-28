@@ -59,6 +59,7 @@ if (!function_exists('tie_breadcrumbs')) {
 
       $post = get_post();
       $home_url = esc_url(home_url('/'));
+      $postId = $post->ID;
 
       // Home
       $breadcrumbs[] = array(
@@ -67,29 +68,325 @@ if (!function_exists('tie_breadcrumbs')) {
         'icon' => $home_icon,
       );
 
+
+      $slug = $post->post_name; // No delete
+      $parent = $queried_object->parent; // No delete
+      $termTaxonomyId = $queried_object->term_taxonomy_id; // No delete
+      $categoryId = get_queried_object(); // No delete
+      $categoryId = $categoryId->cat_ID; // No delete
+
+//      echo $termTaxonomyId;
+//      echo '<br>';
+//      echo '<br>';
+//      echo '<br>';
+//      echo '<br>';
+//      echo '<br>';
+
+//      echo $categoryId;
+//
+//
+//      $categories = get_the_category($postId);
+//
+//      echo $postId;
+//      echo '<br>';
+//      echo $slug;
+//      echo '<br>';
+//      echo $parent;
+//      echo '<br>';
+//      echo $termTaxonomyId;
+//      echo '<br>';
+//      echo $taxonomy;
+//      echo '<br>';
+//     // print_r($categories);
+//
+//      $category = get_queried_object();
+//      echo $category->name;
+//      echo '<br>';
+//      echo $category->description;
+//
+//
+//      echo '<pre>';
+//      // print_r($queried_object);
+//print_r($category);
+//      echo '</pre>';
+//      echo '<br>';
+//      echo '<br>';
+//      echo '<br>';
+//      echo '<br>';
+//
+//      echo get_post_type();
+//
+//      echo '<br>';
+//      echo '<br>';
+//      echo '<br>';
+
+
+      /**
+       * Book section -------------------------------------------------------------------------------
+       */
+
+      // Genres of book
+      if ($parent === 1804) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/books/',
+          'name' => 'Libros',
+        );
+      }
+
+      // Collections
+      if ($termTaxonomyId === 825 || $termTaxonomyId === 298 || $termTaxonomyId === 603) {
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Colecciones',
+        );
+      }
+
+
+      // Encyclopedias collection
+      if ($parent === 298) {
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Colecciones',
+        );
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/genre/colecciones-de-enciclopedias/',
+          'name' => 'Enciclopedias',
+        );
+      }
+
+      // Books collections
+      if ($parent === 603) {
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Colecciones',
+        );
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/genre/colecciones-de-libros/',
+          'name' => 'Libros',
+        );
+      }
+
+      // Magazines collection
+      if ($parent === 825) {
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Colecciones',
+        );
+
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/genre/colecciones-de-revistas/',
+          'name' => 'Revistas',
+        );
+      }
+
+
+      // Pages
+      if ($postId === 18288) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/books/',
+          'name' => 'Libros',
+        );
+      }
+
+      // Pages: Searches
+      if ($postId === 20904 || $postId === 17841 || $postId === 15359 || $postId === 15363 || $postId === 15364) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/books/',
+          'name' => 'Libros',
+        );
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Búsquedas',
+        );
+      }
+
+      // Pages: Maps
+      if ($postId === 18164 || $postId === 18165 || $postId === 18158) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/books/',
+          'name' => 'Libros',
+        );
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Mapas',
+        );
+      }
+
+      /**
+       * Multimedia section ------------------------------------------------------------------------
+       */
+
+      // Genres of multimedia parent genre
+      if ($parent === 1523) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/genre/multimedia/',
+          'name' => 'Multimedia',
+        );
+      }
+
+      // Pages
+      if ($postId === 22532 || $postId === 22604) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/genre/multimedia/',
+          'name' => 'Multimedia',
+        );
+      }
+
+
+      // Pages: Searches
+      if ($postId === 22508 || $postId === 22514) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/books/',
+          'name' => 'Multimedia',
+        );
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Búsquedas',
+        );
+      }
+
+      /**
+       * Fortean blog section ------------------------------------------------------------------------
+       */
+
+      // Pages
+      if ($postId === 18159) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/category/blog-forteano/',
+          'name' => 'Blog forteano',
+        );
+      }
+
+      // Pages: Helps
+      if ($postId === 18286 || $postId === 29177) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/category/blog-forteano/',
+          'name' => 'Blog forteano',
+        );
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Ayuda',
+        );
+      }
+
+      // Pages: Searches
+      if ($postId === 18134 || $postId === 20864) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/books/',
+          'name' => 'Blog forteano',
+        );
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Búsquedas',
+        );
+      }
+
+      /**
+       * Mexican fortean blog ----------------------------------------------------------------------
+       */
+
+      // Pages of multimedia section
+      if ($categoryId === 1471) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/category/blog-forteano/',
+          'name' => 'Blog forteano',
+        );
+      }
+
+      /**
+       * Author blog section ------------------------------------------------------------------------
+       */
+
+      // Pages of author blog section
+      if ($postId === 21455 || $postId === 18289) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/category/blog-forteano/',
+          'name' => 'Blog del autor',
+        );
+      }
+
+      // Pages: Searches
+      if ($postId === 20894 || $postId === 20891) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/category/blog-forteano/',
+          'name' => 'Blog del autor',
+        );
+        $breadcrumbs[] = array(
+          'url' => '#',
+          'name' => 'Búsquedas',
+        );
+      }
+
+      /**
+       * Author stories blog section ------------------------------------------------------------------------
+       */
+
+      // Pages of author stories blog section
+      if ($postId === 22511 || $postId === 22517 || $postId === 26356 || $postId === 22540) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/category/cuentos-del-autor/',
+          'name' => 'Cuentos del autor',
+        );
+      }
+
+      /**
+       * Quotes blog section ------------------------------------------------------------------------
+       */
+
+      // Pages of quotes section
+      if ($postId === 23102) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/coleccion-de-frases/',
+          'name' => 'Frases',
+        );
+      }
+
+      /**
+       * Statements section ------------------------------------------------------------------------
+       */
+
+      // Pages of quotes section
+      if ($postId === 28770 || $postId === 28825 || $postId === 28829 || $postId === 28832 || $postId === 28834 || $postId === 29284 || $postId === 28974) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/declaraciones-y-frases-sobre-el-fenomeno-ovni-uap/',
+          'name' => 'Declaraciones',
+        );
+      }
+
+      /**
+       * Enciclopedia section ------------------------------------------------------------------------
+       */
+
+      // Pages of quotes section
+      if ($postId === 29927) {
+        $breadcrumbs[] = array(
+          'url' => 'https://bibliotecaenigmas.com/enciclopedia/',
+          'name' => 'Enciclopedia',
+        );
+      }
+
+
       // Taxonomy @be_changed
       if ($taxonomy) {
-
-        $taxonomy = $queried_object->taxonomy; // @be_changed
 
         global $wp;
         $current_url = home_url(add_query_arg(array(), $wp->request));
 
-        $postId = $post->ID;
-        $allGenres = get_the_terms($postId, 'genre');
+        $terms_ = get_the_terms($postId, 'genre');
 
-        if (in_array("1523", $allGenres)) {
+        // Doc tag
+        if ($taxonomy == 'doc_tag') {
+
           $breadcrumbs[] = array(
-            'url' => 'https://bibliotecaenigmas.com/books',
-            'name' => 'Libros',
+            'url' => 'https://bibliotecaenigmas.com/enciclopedia/',
+            'name' => 'Enciclopedia',
           );
 
-          if ($taxonomy == 'genre') {
-            $breadcrumbs[] = array(
-              'url' => 'https://bibliotecaenigmas.com/busqueda-rapida-por-generos/',
-              'name' => 'Género',
-            );
-          }
+          $breadcrumbs[] = array(
+            'url' => '#',
+            'name' => 'Categoría',
+          );
+
         }
 
 
@@ -252,6 +549,7 @@ if (!function_exists('tie_breadcrumbs')) {
       } // Single Posts
       elseif (is_singular()) {
 
+
         // Single Post
         if (get_post_type() == 'post') {
 
@@ -284,30 +582,43 @@ if (!function_exists('tie_breadcrumbs')) {
           if ($archive_link = get_post_type_archive_link(get_post_type())) {
 
             $post_type = get_post_type_object(get_post_type());
+            //  echo '<pre>';
+            //  print_r($post_type);
+
+            // echo '</pre>';
+
 
             if ($post_type->labels->singular_name == 'Libro') {
 
-              $postId = $post->ID;
-              $allGenres = get_the_terms($postId, 'genre');
+              $postId = $post->ID; // No delete
+              $terms_ = get_the_terms($postId, 'genre'); // No delete
 
-              if($allGenres){
-                if (in_array("1523", $allGenres)) {
-                  $breadcrumbs[] = array(
-                    'url' => 'https://bibliotecaenigmas.com/books/',
-                    'name' => 'Libros',
-                  );
-                } else {
-                  $breadcrumbs[] = array(
-                    'url' => 'https://bibliotecaenigmas.com/genre/multimedia/',
-                    'name' => 'Multimedia',
-                  );
-                }
-              }else{
+//              echo '<pre>';
+//              print_r($terms_);
+//              echo '</pre>';
+//              echo $terms_[0]->parent;
+
+
+              // Single multimedia/book post
+              if ($terms_[0]->parent === 1523) {
                 $breadcrumbs[] = array(
-                  'url' => 'https://bibliotecaenigmas.com',
-                  'name' => 'Categoría o género no asignado',
+                  'url' => 'https://bibliotecaenigmas.com/genre/multimedia/',
+                  'name' => 'Multimedia',
+                );
+              } else {
+                $breadcrumbs[] = array(
+                  'url' => 'https://bibliotecaenigmas.com/books/',
+                  'name' => 'Libros',
                 );
               }
+
+
+//            } else {
+//              $breadcrumbs[] = array(
+//                'url' => 'https://bibliotecaenigmas.com',
+//                'name' => 'Categoría o género no asignado',
+//              );
+//            }
 
             } else {
               $breadcrumbs[] = array(

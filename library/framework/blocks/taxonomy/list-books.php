@@ -9,7 +9,7 @@
  * Path:               /library/framework/blocks/taxonomy/
  * File name:          list-posts.php
  * Description:        This file displays the table with the list of posts for each taxonomy.
- * Date:               15-03-2026
+ * Date:               22-11-2026 :)
  */
 ?>
 
@@ -29,7 +29,7 @@ echo do_shortcode('[wp-datatable id="table" fat="LEVEL"]
   },
   columnDefs: [
     { "orderable": false, "targets": [0, 7, 8] },
-    { "targets": [6, 7, 8, 9, 10, 11], visible: false },
+    { "targets": [5, 6, 7, 8, 9, 10], visible: false },
   ],
   language: {
     "search":     "Buscar",
@@ -72,125 +72,153 @@ $arguments = array(
 );
 $query = new WP_query($arguments);
 $index = 0;
-
 ?>
 
-  <!-- Title /-->
-  <section>
-    <div class="tb-head">
 
-      <?php if ($taxonomy == 'editorial'): ?>
-        <h1> = Lista de publicaciones de "<?php echo $term->name; ?>" = </h1>
-      <?php elseif ($taxonomy == 'writer'): ?>
-        <h1> = Lista de publicaciones de "<?php echo $term->name; ?>" = </h1>
-      <?php else: ?>
-        <h1> = Lista de publicaciones de "<?php echo $term->name; ?>" = </h1>
-      <?php endif; ?>
+  <div class="tb-main-block">
 
+    <!-- Folder box -->
+    <div class="tb-folder">
+      <span></span>
     </div>
-  </section>
 
-  <!-- Content /-->
-  <section>
-    <div class="tb-box">
-      <section>
-        <table id="table" class="display compact" style="width:100%">
+    <div class="tb-content">
 
-          <thead>
+      <!-- Title -->
+      <h1 class="tb-h1-right">
+          <span class="tb-span-title">
+            <?php if ($taxonomy == 'editorial'): ?>
+              BÚSQUEDA EN "<?php echo $term->name; ?>"
+            <?php elseif ($taxonomy == 'writer'): ?>
+              BÚSQUEDA EN "<?php echo $term->name; ?>"
+            <?php else: ?>
+              BÚSQUEDA EN "<?php echo $term->name; ?>"
+            <?php endif; ?>
+          </span>
+      </h1>
+
+      <hr>
+
+      <!-- Intro -->
+      <p>Esta herramienta permite la búsqueda en los datos bibliográficos de todos los libros publicados. Puede
+        buscar términos en: el <strong>título, subtítulo, autor, editorial, año, país, páginas, tamaño de
+          archivo, fecha y números de visitas.</strong>
+      </p>
+      <p>La búsqueda distingue entre <strong>“mayúsculas y minúsculas”</strong>, es decir, toma en cuenta los
+        acentos, mayúsculas, etc.; ademáss, puede ordenar las columnas de manera <strong>ascendente</strong> y
+        <strong>descendente</strong>.
+      </p>
+
+      <hr>
+
+      <!-- Note -->
+      <p style="text-transform: uppercase;">
+        <strong>Nota: Algunas columnas están ocultas de manera predeterminada; para mostrarlas, haga clic en el
+          botón “Ver columnas”.</strong>
+      </p>
+
+      <hr>
+
+      <!-- Table -->
+      <table id="table" class="display compact" style="width:100%">
+
+        <thead>
+        <tr>
+          <th>#</th>
+          <th>TÍTULO</th>
+          <th>SUBTÍTULO</th>
+          <th>AUTOR</th>
+          <th>EDITORIAL</th>
+          <th>AÑO</th>
+          <th>PAÍS</th>
+          <th>PÁGINAS</th>
+          <th>TAMAÑO</th>
+          <th>FECHA</th>
+          <th>VISITAS</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <?php while ($query->have_posts()) : $query->the_post(); ?>
+          <?php
+          $fullTitle = get_the_title();
+          $title = getTitle($fullTitle);
+          $subtitle = getSubtitle($fullTitle);
+          if (!$subtitle) {
+            $subtitle = 'No disponible';
+          }
+          ?>
+
+          <?php $index++; ?>
+
           <tr>
-            <th>#</th>
-            <th>TÍTULO</th>
-            <th>SUBTÍTULO</th>
-            <th>AUTOR</th>
-            <th>EDITORIAL</th>
-            <th>GÉNERO</th>
-            <th>AÑO</th>
-            <th>PAÍS</th>
-            <th>PÁGINAS</th>
-            <th>TAMAÑO</th>
-            <th>FECHA</th>
-            <th>VISITAS</th>
+
+            <!-- # /-->
+            <td><?php echo "$index"; ?></td>
+
+            <!--Title /-->
+            <td><a href="<?php the_permalink(); ?>" rel="bookmark"> <?php echo $title; ?></a></td>
+
+            <!--Subtitle /-->
+            <td><a href="<?php the_permalink(); ?>" rel="bookmark"> <?php echo $subtitle; ?></a></td>
+
+            <!-- Author /-->
+            <td><?php echo get_the_term_list($post->ID, 'writer', '', ', ', ''); ?></td>
+
+            <!-- Editorial /-->
+            <td><?php echo get_the_term_list($post->ID, 'editorial', '', ', ', ''); ?></td>
+
+            <!-- Year /-->
+            <td><?php echo get_post_meta($post->ID, 'be_theme_year', true); ?></td>
+
+            <!-- Country /-->
+            <td><?php echo get_post_meta($post->ID, 'be_theme_country', true); ?></td>
+
+            <!-- Pages /-->
+            <td><?php echo get_post_meta($post->ID, 'be_theme_pages', true); ?> pags.</td>
+
+            <!-- Size /-->
+            <td><?php echo get_post_meta($post->ID, 'be_theme_size', true); ?></td>
+
+            <!-- Date /-->
+            <td><?php echo the_time(get_option('date_format')); ?> </td>
+
+            <!-- Views /-->
+            <td><?php echo get_post_meta($post->ID, 'tie_views', true); ?> <i class="fa fa-eye"></i></td>
+
           </tr>
-          </thead>
 
-          <tbody>
+        <?php endwhile; ?>
 
-          <?php while ($query->have_posts()) : $query->the_post(); ?>
-            <?php
-            $fullTitle = get_the_title();
-            $title = getTitle($fullTitle);
-            $subtitle = getSubtitle($fullTitle);
-            if (!$subtitle) {
-              $subtitle = 'No disponible';
-            }
-            ?>
+        </tbody>
 
-            <?php $index++; ?>
+        <tfoot>
+        <tr>
+          <th>#</th>
+          <th>TÍTULO</th>
+          <th>SUBTÍTULO</th>
+          <th>AUTOR</th>
+          <th>EDITORIAL</th>
+          <th>AÑO</th>
+          <th>PAÍS</th>
+          <th>PÁGINAS</th>
+          <th>TAMAÑO</th>
+          <th>FECHA</th>
+          <th>VISITAS</th>
+        </tr>
+        </tfoot>
 
-            <tr>
+      </table>
 
-              <!-- # /-->
-              <td><?php echo "$index"; ?></td>
+      <div class="row_">
+        <div class="col_-12"></div>
+      </div>
 
-              <!--Title /-->
-              <td><a href="<?php the_permalink(); ?>" rel="bookmark"> <?php echo $title; ?></a></td>
+      <hr>
 
-              <!--Subtitle /-->
-              <td><a href="<?php the_permalink(); ?>" rel="bookmark"> <?php echo $subtitle; ?></a></td>
+    </div><!--/.tb-content-->
 
-              <!-- Author /-->
-              <td><?php echo get_the_term_list($post->ID, 'writer', '', ', ', ''); ?></td>
-
-              <!-- Editorial /-->
-              <td><?php echo get_the_term_list($post->ID, 'editorial', '', ', ', ''); ?></td>
-
-              <!-- Genre /-->
-              <td><?php echo get_the_term_list($post->ID, 'genre', '', ', ', ''); ?></td>
-
-              <!-- Year /-->
-              <td><?php echo get_post_meta($post->ID, 'be_theme_year', true); ?></td>
-
-              <!-- Country /-->
-              <td><?php echo get_post_meta($post->ID, 'be_theme_country', true); ?></td>
-
-              <!-- Pages /-->
-              <td><?php echo get_post_meta($post->ID, 'be_theme_pages', true); ?> pags.</td>
-
-              <!-- Size /-->
-              <td><?php echo get_post_meta($post->ID, 'be_theme_size', true); ?></td>
-
-              <!-- Date /-->
-              <td><?php echo the_time(get_option('date_format')); ?> </td>
-
-              <!-- Views /-->
-              <td><?php echo get_post_meta($post->ID, 'tie_views', true); ?> <i class="fa fa-eye"></i></td>
-
-            </tr>
-
-          <?php endwhile; ?>
-
-          </tbody>
-
-          <tfoot>
-          <tr>
-            <th>#</th>
-            <th>TÍTULO</th>
-            <th>SUBTÍTULO</th>
-            <th>AUTOR</th>
-            <th>EDITORIAL</th>
-            <th>GÉNERO</th>
-            <th>AÑO</th>
-            <th>PAÍS</th>
-            <th>PÁGINAS</th>
-            <th>TAMAÑO</th>
-            <th>FECHA</th>
-            <th>VISITAS</th>
-          </tr>
-          </tfoot>
-
-        </table>
-      </section>
-    </div>
-  </section>
+  </div><!--/.tb-main-block-->
 
 <?php wp_reset_query(); ?>

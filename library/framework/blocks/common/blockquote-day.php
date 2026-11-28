@@ -9,7 +9,7 @@
  * Path:               /library/framework/blocks/common/
  * File name:          blockquote-day.php
  * Description:        This file shows 1 of the last 10 phrases in the blockquote day section on the home page.
- * Date:               16-04-2026
+ * Date:               02-10-2026 :)
  */
 ?>
 
@@ -19,7 +19,7 @@ global $wpdb;
 $postId = get_the_ID();
 
 # Get the last 10 quotes
-$listQuotes = $wpdb->get_results("SELECT * FROM  {$wpdb->prefix}befrases ORDER BY befrases_id DESC LIMIT 10", ARRAY_A);
+$listQuotes = $wpdb->get_results("SELECT * FROM  {$wpdb->prefix}befrases ORDER BY RAND() DESC LIMIT 10", ARRAY_A);
 $author = '';
 $quote = '';
 
@@ -68,35 +68,34 @@ $authorExtra = stripslashes($authorExtra);
 
 ?>
 
-<!-- Title /-->
 <section>
-  <div class="tb-head">
-    <h2>= Frase del día =</h2>
-  </div><!--/.tb-head-->
-</section>
+  <div class="tb-main-block">
 
-<!-- Content /-->
-<section>
-  <div class="tb-box">
+    <!-- Folder box -->
+    <div class="tb-folder">
+      <span></span>
+    </div>
 
-    <!-- Blockquote /-->
-    <section>
-      <blockquote>
-        <p> "<?php echo $quote; ?>" <br><b>— <?php echo $author; ?><?php echo $authorExtra; ?> </b></p>
-      </blockquote>
-    </section>
+    <div class="tb-content">
 
-    <?php if ($postId == 812): // Only home page ?>
-
-      <!-- Button /-->
+      <!-- Title /-->
       <section>
-        <div class="text-center">
-          <a title="Ir a colección de frases" href="https://bibliotecaenigmas.com/coleccion-de-frases/"
-             class="tb-button">Ir a la sección</a>
-        </div>
+        <h1 class="tb-h1-left">
+      <span class="tb-span-title">
+        FRASE DEL DÍA</span>
+        </h1>
       </section>
 
-    <?php endif; ?>
+      <hr>
 
-  </div>
+      <!-- Blockquote /-->
+      <section>
+        <blockquote>
+          <p> "<?php echo $quote; ?>" <br><b>— <?php echo $author; ?><?php echo $authorExtra; ?> </b></p>
+        </blockquote>
+      </section>
+      <hr>
+
+    </div><!--/.tb-content-->
+  </div><!--/.tb-main-->
 </section>

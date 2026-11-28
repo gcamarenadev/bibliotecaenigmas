@@ -9,7 +9,7 @@
  * Path:               /library/framework/blocks/taxonomy/
  * File name:          search.php
  * Description:        This file shows a search quotes page.
- * Date:               02-12-2025
+ * Date:               29-09-2026 :)
  */
 ?>
 
@@ -59,102 +59,137 @@ if (empty($listQuotes)) {
 }
 ?>
 
-<!--/Information-->
-<section>
-  <div class="entry mt10">
-    <p>Esta herramienta permite la búsqueda de alguna frase en especial. Puede buscar términos en: el <strong>autor,
-        texto de la frase, información extra y categoría.</strong></p>
-    <p>La búsqueda distingue entre <strong>“mayúsculas y minúsculas”</strong>, es decir, toma en cuenta los acentos,
-      mayúsculas, etc., además, puede ordenar las columnas de manera <strong>ascendente</strong> y
-      <strong>descendente</strong>.
-    </p>
-    <p><strong>Nota:</strong> algunas columnas pueden estar ocultas, para mostrarlas haga clic en el botón <strong>“Ver
-        columnas”.</strong></p>
-  </div>
-</section>
+  <section>
+    <div class="tb-main-block">
 
-<hr>
+      <!-- Folder box -->
+      <div class="tb-folder">
+        <span></span>
+      </div>
 
-<!--/Table-->
-<section>
-  <table id="table" class="display compact" style="width:100%">
+      <!-- Content -->
+      <div class="tb-content">
 
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>AUTOR</th>
-        <th>FRASE</th>
-        <th>INFORMACIÓN EXTRA</th>
-        <th>CATEGORÍA</th>
-      </tr>
-    </thead>
+        <!-- Title -->
+        <section>
+          <h1 class="tb-h1-left">
+            <span class="tb-span-title">LISTA DE FRASES</span>
+          </h1>
+        </section>
 
-    <tbody>
+        <hr>
 
-      <?php foreach ($listQuotes as $key => $value): ?>
+        <section>
+          <div class="entry mt10">
 
-        <?php
-        $quoteId = $value['befrases_id'];
-        $authorId = $value['befrases_author'];
-        $authorExtra = $value['befrases_author_extra'];
-        $quote = $value['befrases_quote'];
-        $categoryId = $value['befrases_category'];
-        $quoteCategory = '';
-        $quoteAuthor = '';
+            <!-- Information -->
+            <p>Esta herramienta permite la búsqueda de alguna frase en especial. Puede buscar términos en: el <strong>autor,
+                texto de la frase, información extra y categoría.</strong></p>
+            <p>La búsqueda distingue entre <strong>“mayúsculas y minúsculas”</strong>, es decir, toma en cuenta los
+              acentos,
+              mayúsculas, etc., además, puede ordenar las columnas de manera <strong>ascendente</strong> y
+              <strong>descendente</strong>.
+            </p>
+            <hr>
 
-        $nameOfCategory = $wpdb->get_results("SELECT befrases_cat_name, befrases_cat_id FROM  {$wpdb->prefix}befrases_cat	WHERE	befrases_cat_id = {$categoryId}", ARRAY_A);
+            <!-- Advise -->
+            <p class="text-center">
+              <strong>Nota: Algunas columnas pueden estar ocultas, para mostrarlas haga clic en el botón “Ver
+                columnas”.</strong>
+            </p>
 
-        foreach ($nameOfCategory as $key => $value) {
-          $quoteCategory = $value['befrases_cat_name'];
-        }
-        $nameOfAuthor = $wpdb->get_results("SELECT befrases_aut_name FROM  {$wpdb->prefix}befrases_aut	WHERE	befrases_aut_id = {$authorId}", ARRAY_A);
-        foreach ($nameOfAuthor as $key => $value) {
-          $quoteAuthor = $value['befrases_aut_name'];
-        }
+          </div>
 
-        if ($authorExtra == '') {
-          $authorExtra = 'Sin información';
-        }
+        </section>
 
-        $quote = stripslashes($quote);
-        $author = stripslashes($author);
-        $authorExtra = stripslashes($authorExtra);
-        ?>
+        <hr>
 
-        <tr>
+        <!--/Table-->
+        <section>
+          <table id="table" class="display compact" style="width:100%">
 
-          <!--/#-->
-          <td><?php echo $quoteId; ?></td>
+            <thead>
+            <tr>
+              <th>#</th>
+              <th>AUTOR</th>
+              <th>FRASE</th>
+              <th>INFORMACIÓN EXTRA</th>
+              <th>CATEGORÍA</th>
+            </tr>
+            </thead>
 
-          <!--/Writer-->
-          <td> <?php echo $quoteAuthor; ?></a></td>
+            <tbody>
 
-          <!--/Quote-->
-          <td> <?php echo $quote; ?></a></td>
+            <?php foreach ($listQuotes as $key => $value): ?>
 
-          <!--/Extra information-->
-          <td><?php echo $authorExtra; ?></td>
+              <?php
+              $quoteId = $value['befrases_id'];
+              $authorId = $value['befrases_author'];
+              $authorExtra = $value['befrases_author_extra'];
+              $quote = $value['befrases_quote'];
+              $categoryId = $value['befrases_category'];
+              $quoteCategory = '';
+              $quoteAuthor = '';
 
-          <!--/Category-->
-          <td><?php echo $quoteCategory; ?></td>
+              $nameOfCategory = $wpdb->get_results("SELECT befrases_cat_name, befrases_cat_id FROM  {$wpdb->prefix}befrases_cat	WHERE	befrases_cat_id = {$categoryId}", ARRAY_A);
 
-        </tr>
+              foreach ($nameOfCategory as $key => $value) {
+                $quoteCategory = $value['befrases_cat_name'];
+              }
+              $nameOfAuthor = $wpdb->get_results("SELECT befrases_aut_name FROM  {$wpdb->prefix}befrases_aut	WHERE	befrases_aut_id = {$authorId}", ARRAY_A);
+              foreach ($nameOfAuthor as $key => $value) {
+                $quoteAuthor = $value['befrases_aut_name'];
+              }
 
-      <?php endforeach; ?>
-    </tbody>
+              if ($authorExtra == '') {
+                $authorExtra = 'Sin información';
+              }
 
-    <tfoot>
-      <tr>
-        <th>#</th>
-        <th>AUTOR</th>
-        <th>FRASE</th>
-        <th>INFORMACIÓN EXTRA</th>
-        <th>CATEGORÍA</th>
-      </tr>
-    </tfoot>
+              $quote = stripslashes($quote);
+              $author = stripslashes($author);
+              $authorExtra = stripslashes($authorExtra);
+              ?>
 
-  </table>
-</section>
+              <tr>
 
-<div class="clear"></div>
+                <!-- # -->
+                <td><?php echo $quoteId; ?></td>
+
+                <!-- Writer -->
+                <td> <?php echo $quoteAuthor; ?></a></td>
+
+                <!-- Quote-->
+                <td> <?php echo $quote; ?></a></td>
+
+                <!-- Extra information-->
+                <td><?php echo $authorExtra; ?></td>
+
+                <!-- Category-->
+                <td><?php echo $quoteCategory; ?></td>
+
+              </tr>
+
+            <?php endforeach; ?>
+            </tbody>
+
+            <tfoot>
+            <tr>
+              <th>#</th>
+              <th>AUTOR</th>
+              <th>FRASE</th>
+              <th>INFORMACIÓN EXTRA</th>
+              <th>CATEGORÍA</th>
+            </tr>
+            </tfoot>
+
+          </table>
+        </section>
+
+
+        <div class="clear"></div>
+      </div><!--/.tb-content-->
+
+    </div><!--/.tb-main-->
+  </section>
+
 <?php wp_reset_query(); ?>

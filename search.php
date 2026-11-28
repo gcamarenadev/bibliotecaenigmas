@@ -8,8 +8,10 @@
  * Path:               /
  * File name:          search.php
  * Description:        This file calls the search results loop file.
- * Date:               16-04-2026
+ * Date:               30-09-2026 :)
  */
+
+global $wp_query;
 ?>
 
 <?php get_header(); ?>
@@ -18,61 +20,56 @@
   <section>
     <div id="main-content" class="container full-width">
 
-      <!-- Title /-->
-      <section>
-        <div class="tb-head">
-          <h1>
-            <?php echo 'Los siguientes resultados contienen el texto buscado: '; ?>
-            <b> <?php echo get_search_query(); ?> </b>
-          </h1>
-        </div>
-      </section>
-
-      <!-- Head /-->
-      <section>
-        <div class="page-head">
-
-          <?php if (have_posts()) : ?>
-
-          <?php else : ?>
-            <?php _eti('Nothing Found'); ?>
-          <?php endif; ?>
-
-        </div>
-      </section>
-
-      <!-- Get loop search results template /-->
       <?php if (have_posts()) : ?>
+
+        <!-- Get loop search results template /-->
         <section>
+
           <?php $loop_layout = tie_get_option('search_layout'); ?>
 
-          <div class="mt30">
-            <?php get_template_part('loop'); ?>
-          </div>
+          <!-- Results found -->
+          <?php get_template_part('loop'); ?>
 
           <!-- Pagination /-->
-          <?php if ($wp_query->max_num_pages > 1)
-            tie_pagenavi(); ?>
+          <div class="mt30">
+            <?php if ($wp_query->max_num_pages > 1)
+              tie_pagenavi(); ?>
+          </div>
+
         </section>
 
       <?php else : ?>
+
         <!-- Not search results /-->
         <section>
           <div id="post-0" class="post not-found post-listing">
+
+            <!-- Title /-->
+            <h1 class="tb-h1-search">
+              <span class="tb-span-title">
+                <?php _eti('Nothing Found'); ?>
+              </span>
+            </h1>
+
+            <!-- Message /-->
             <div class="entry">
+
+              <!-- Image /-->
               <div class="image-crash">
-                <img src="https://bibliotecaenigmas.com/wp-content/themes/sahifa/library/images/images/crash.png"
-                     alt="" class="tie-appear">
+                <img src="https://bibliotecaenigmas.com/wp-content/themes/sahifa/library/images/images/404.png" alt=""
+                     class="tie-appear">
               </div>
-              <p
-                class="text-center"><?php _eti('Sorry, but nothing matched your search criteria. Please try again with some different keywords.'); ?></p>
+
+              <!-- Text /-->
+              <p class="text-center"><?php _eti('Sorry, but nothing matched your search criteria. Please try again with some different keywords.'); ?></p>
             </div>
-          </div>
+
+          </div><!--/.post-listing-->
         </section>
+
       <?php endif; ?>
 
-    </div>
+    </div><!--/.main-content-->
   </section>
-
 
 <?php get_footer(); ?>

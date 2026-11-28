@@ -97,7 +97,7 @@ function tie_shortcode_toggle( $atts, $content = null ) {
 	return '
 		<div class="clear"></div>
 		<div class="toggle '. $state .'">
-			<h3 class="toggle-head">'. $title .' <i class="fa fa-angle-down" aria-hidden="true"></i></h3>
+			<h3 class="toggle-head"><span>'. $title .' </span><i class="fa fa-angle-down" aria-hidden="true"></i></h3>
 			<div class="toggle-content" >'.
 				do_shortcode( $content ) .'
 			</div>

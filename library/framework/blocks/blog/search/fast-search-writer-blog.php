@@ -8,7 +8,7 @@
    * Path:               /library/framework/blocks/blog/search/
    * File name:          fast-search-writer-blog.php
    * Description:        This file shows the writer blog search page.
-   * Date:               25-08-2025
+   * Date:               19-10-2026 :)
    */
 ?>
 
@@ -75,7 +75,6 @@ $index = 0;
         <tr>
           <th>#</th>
           <th>TÍTULO</th>
-          <th>CATEGORÍA</th>
           <th>FECHA</th>
           <th>VISITAS</th>
         </tr>
@@ -105,9 +104,6 @@ $index = 0;
             <!-- Title /-->
             <td><a href="<?php the_permalink(); ?>" rel="bookmark"> <?php the_title(); ?></a></td>
 
-            <!-- Category /-->
-            <td> <?php echo the_category($separator = ', ', $parents = '', $post_id = false); ?></td>
-
             <!-- Date /-->
             <td><?php the_time(get_option('date_format')); ?></td>
 
@@ -126,7 +122,6 @@ $index = 0;
         <tr>
           <th>#</th>
           <th>TÍTULO</th>
-          <th>CATEGORÍA</th>
           <th>FECHA</th>
           <th>VISITAS</th>
         </tr>

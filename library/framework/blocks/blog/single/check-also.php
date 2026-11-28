@@ -8,11 +8,9 @@
  * Path:               /library/framework/blocks/blog/single/
  * File name:          check-also.php
  * Description:        This file contains the check-also section of a blog post page.
- * Date:               16-04-2026
+ * Date:               30-09-2026 :)
  */
-?>
 
-<?php
 global $postId, $post;
 
 $isVisible = null;
@@ -32,16 +30,16 @@ $arrayGenresCheckAlso = (array)$currentCategory;
 $selectedGenre = $arrayGenresCheckAlso[$randomNumber];
 
 $arguments = array(
-  'post_type' => 'post',
-  'posts_per_page' => 1,
-  'orderby' => 'rand',
-  'tax_query' => array(
-    array(
-      'taxonomy' => 'category',
-      'field' => 'slug',
-      'terms' => $selectedGenre,
+    'post_type' => 'post',
+    'posts_per_page' => 1,
+    'orderby' => 'rand',
+    'tax_query' => array(
+        array(
+            'taxonomy' => 'category',
+            'field' => 'slug',
+            'terms' => $selectedGenre,
+        ),
     ),
-  ),
 );
 
 $query = new WP_Query($arguments);
@@ -72,17 +70,17 @@ if ($firstPostRelatedToCurrentPost) {
   $isVisible = true;
 
   $arguments = array(
-    'post_type' => 'post',
-    'posts_per_page' => 1,
-    'orderby' => 'rand',
-    'post__in' => $firstPostRelatedToCurrentPost,
-    'tax_query' => array(
-      array(
-        'taxonomy' => 'category',
-        'field' => 'slug',
-        'terms' => $selectedGenre,
+      'post_type' => 'post',
+      'posts_per_page' => 1,
+      'orderby' => 'rand',
+      'post__in' => $firstPostRelatedToCurrentPost,
+      'tax_query' => array(
+          array(
+              'taxonomy' => 'category',
+              'field' => 'slug',
+              'terms' => $selectedGenre,
+          ),
       ),
-    ),
   );
 
   $query = new WP_query($arguments);
@@ -101,54 +99,49 @@ if (str_contains($parentCategories, 'Blog forteano')) {
   $tieIcon = 'tie_author';
 } else if (str_contains($parentCategories, 'Cuentos del autor')) {
   $tieIcon = 'tie_story';
+} else if (str_contains($parentCategories, 'México forteano')) {
+  $tieIcon = 'tie_flag';
 }
 ?>
 
 <?php if ($isVisible) : ?>
 
   <section>
-    <div id="check-also-box" class="post-listing check-also-<?php echo $check_also_position ?> show-check-also ">
+    <div id="check-also-box" class="post-listing show-check-also">
       <a href="#" id="check-also-close"><i class="fa fa-close"></i></a>
 
-      <!-- Title /-->
-      <section>
-        <div class="block-head">
-          <h1>= <?php _eti('Check Also'); ?> =</h1>
-        </div>
-      </section>
+      <!-- Content -->
+      <div class="tb-check-also">
 
-      <!-- Check also post /-->
-      <section>
+        <!-- Title box -->
+        <h1 class="tb-also-right">
+            <span class="tb-span-title">
+              <?php _eti('Check Also'); ?>
+            </span>
+        </h1>
+
         <?php while ($query->have_posts()) : $query->the_post() ?>
 
-          <div class="row_">
-
-            <div class="col_-xxl-12 col_-xl-12 col_-md-12 col_-sm-12 col_xs-12">
-              <div class="tb-blog-check-also">
-
-                <div class="post-thumbnail <?php echo $tieIcon; ?> tb-blog-check-also-thumbnail tie-appear">
-                  <a href="<?php the_permalink(); ?>" rel="bookmark">
-                    <?php the_post_thumbnail(); ?>
-                    <li class="fa overlay-icon tb-card-blog-overlay-icon"></li>
-                  </a>
-                </div>
-
-                <figcaption class="tb-blog-check-also-title">
-                  <a href="<?php the_permalink(); ?>"
-                     rel="bookmark"><?php the_title(); ?>
-                    <span class='tb-blog-check-also-paragraph-end'></span>
-                  </a>
-                </figcaption>
-
-              </div><!--/.tbh-card-item-->
-            </div><!--/.cols-->
-
+          <!-- Image -->
+          <div class=" post-thumbnail <?php echo $tieIcon; ?> tb-check-also-thumb-blog tie-appear">
+            <a href="<?php the_permalink(); ?>" rel="bookmark" title="Ir a la publicación">
+              <?php the_post_thumbnail(); ?>
+              <li class="fa overlay-icon tb-card-blog-overlay-icon"></li>
+            </a>
           </div>
 
-        <?php endwhile; ?>
-      </section>
+          <!-- Title -->
+          <div class="tb-check-also-title pt15 mb0" title="Ir a la publicación">
+            <a href="<?php the_permalink(); ?>" rel="bookmark"><?php the_title() ?></a>
+          </div>
 
-    </div>
+          <div class="clear"></div>
+
+        <?php endwhile; ?>
+
+      </div><!--/.check-also-->
+
+    </div><!--/.post-listing-->
   </section>
 
 <?php endif; ?>

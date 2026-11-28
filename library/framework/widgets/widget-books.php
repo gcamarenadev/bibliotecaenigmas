@@ -8,7 +8,7 @@
    * Path:               /library/framework/widgets/
    * File name:          widget-books.php
    * Description:        This file contains the code for the book list widget.
-   * Date:               27-04-2026
+   * Date:               26-09-2026
    */
   
   // Widget initialization and register

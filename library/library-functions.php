@@ -205,6 +205,9 @@ function getStyleSheetDirectoryUrl($filename): void
   if ($filename === 'template-be-search-multimedia.php') {
     $url = '/library/css/template-be.css';
   }
+  if ($filename === 'template-be-quotes-statements.php') {
+    $url = '/library/css/template-be.css';
+  }
   if ($filename === 'template-be-quotes-collection.php') {
     $url = '/library/css/template-be.css';
   }
@@ -390,7 +393,6 @@ function widgetListOfBooks(int $postsNumber = 5, bool $thumb = true, bool $date 
           ),
         );
       }
-
     } elseif ($allGenres[0]->parent == 1804) {
 
       if ($type == 'popular') {
@@ -452,8 +454,7 @@ function widgetListOfBooks(int $postsNumber = 5, bool $thumb = true, bool $date 
           ),
         );
       }
-
-    }else {
+    } else {
 
       if ($type == 'popular') {
         $arguments = array(
@@ -487,9 +488,7 @@ function widgetListOfBooks(int $postsNumber = 5, bool $thumb = true, bool $date 
           'ignore_sticky_posts' => true,
         );
       }
-
     }
-
   }
 
   $selectedPosts = new WP_Query($arguments);
@@ -509,7 +508,6 @@ function widgetListOfBooks(int $postsNumber = 5, bool $thumb = true, bool $date 
         if ($allGenres[0]->parent == 1523) {
 
           $classCodeTie = 'tie_play';
-
         } elseif ($allGenres[0]->parent == 1804) {
 
           $classCodeTie = 'tie_book';
@@ -519,7 +517,6 @@ function widgetListOfBooks(int $postsNumber = 5, bool $thumb = true, bool $date 
           if (!$checkStatus == 'yes') {
             $classCodeTie = 'tie_check';
           }
-
         }
       }
 
@@ -530,9 +527,10 @@ function widgetListOfBooks(int $postsNumber = 5, bool $thumb = true, bool $date 
         <section>
           <div class="post-thumbnail  <?php echo $classCodeTie; ?> tie-appear" style="width: 75px;">
             <a href="<?php echo tie_thumb_src('tie_library'); ?>"
-               class="fancybox image"
-               aria-controls="fancybox-wrap"
-               aria-haspopup="dialog">
+              style="height: 102px;"
+              class="fancybox image"
+              aria-controls="fancybox-wrap"
+              aria-haspopup="dialog">
               <img src="<?php echo tie_thumb_src('tie-library'); ?>" alt="">
               <li class="fa overlay-icon"></li>
             </a>
@@ -540,48 +538,51 @@ function widgetListOfBooks(int $postsNumber = 5, bool $thumb = true, bool $date 
         </section>
       <?php endif; ?>
 
-      <li <?php tie_post_class(); ?> style="padding-top: 10px;">
+      <div <?php tie_post_class(); ?> style="padding-top: 10px;">
 
         <!-- Title /-->
-        <span class="widget-book-title">
-            <a href="<?php the_permalink(); ?>" rel="bookmark"><?php echo $title; ?></a>
+        <p class="m0 p0">
+          <span class="book-widget-book">
+            <a class="book-widget-book fs-110em" href="<?php the_permalink(); ?>" rel="bookmark"><?php echo $title; ?>
+            </a>
           </span>
+        </p>
 
         <!-- Subtitle /-->
-        <span class="widget-book-subtitle">
-            <a href="<?php the_permalink(); ?>" rel="bookmark"><?php echo $subtitle; ?></a>
-          </span>
-
-        <!--/Genres-->
-        <span class="post-views-widget widget-book-genres">
-          <i class="fa-solid fa-arrow-down-a-z"></i><?php echo get_the_term_list($post->ID, 'genre', '', ', ', ''); ?>
-        </span>
+        <?php if ($subtitle) : ?>
+        <p class="m0 p0">
+          <span class="book-widget-book">
+            <a class="book-widget-book fs-090em" href="<?php the_permalink(); ?>" rel="bookmark"><?php echo $subtitle; ?>" rel="bookmark"><?php echo $title; ?>
+              </a>
+            </span>
+          </p>
+        <?php endif; ?>
 
         <!-- Date /-->
         <?php if ($date) : ?>
-          <span class="widget-book-date">
-            <?php tie_get_time(); ?>
-          </span>
+          <p class="m0 p0">
+            <span class="fs-080em book-widget-book1">
+              <?php tie_get_time(); ?>
+            </span>
+          </p>
         <?php endif; ?>
-
-        <br>
 
         <!-- Views /-->
         <?php if ($views) : ?>
-          <span class="post-views-widget widget-book-views">
-             <?php echo tie_views();
-             echo 'visitas'; ?>
+          <p class="m0 p0">
+            <span class="fs-080em book-widget-book1">
+              <?php echo tie_views();
+              echo 'visitas'; ?>
             </span>
+          </p>
         <?php endif; ?>
 
-      </li>
+        <?php $count++;
+        if ($count < 5): ?>
+          <hr style="margin-bottom: 3px !important; margin-top: 3px !important;">
+        <?php endif; ?>
 
-      <?php $count++;
-      if ($count < 5): ?>
-        <hr style="margin-bottom: 3px !important; margin-top: 3px !important;">
-      <?php endif; ?>
-
-    <?php
+  <?php
     endwhile;
   endif;
 
@@ -614,7 +615,6 @@ function getTotalsPosts($taxonomy_slug, $term_slug)
   } else {
     return 0; // Return 0 if the term is not found
   }
-
 }
 
 # ----------------------------------------------------------------------------------------------------------------

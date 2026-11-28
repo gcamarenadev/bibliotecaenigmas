@@ -8,12 +8,13 @@
  * Path:               /
  * File name:          single.php
  * Description:        This file show a single post of blog.
- * Date:               16-04-2026
+ * Date:               17-10-2026 :)
  */
 ?>
 
 <?php get_header(); ?>
 <?php tie_breadcrumbs(); ?>
+<?php tie_setPostViews(); ?>
 
 <?php if (!have_posts()) : ?>
   <div class="content">
@@ -24,53 +25,45 @@
 <?php while (have_posts()) :
   the_post(); ?>
 
-  <?php tie_setPostViews(); ?>
-
-  <?php
-  $get_meta = get_post_custom($post->ID);
-  if (!empty($get_meta["tie_post_head_cover"][0]))
-    $content_width = 660;
-  if (!empty($get_meta["tie_sidebar_pos"][0]) && $get_meta["tie_sidebar_pos"][0] == 'full')
-    $content_width = 955;
-  $do_not_duplicate = array();
-  ?>
-
   <div class="content">
 
-  <section>
+  <!-- Content and share /-->
+  <article>
+    <div <?php post_class('post-listing'); ?> id="the-post" style="margin-bottom: 35px !important;">
 
-    <!--/Meta-->
-    <?php get_template_part('library/framework/blocks/blog/single/meta'); ?>
+      <div class="post-inner">
 
-    <!--/Image-->
-    <?php get_template_part('library/framework/blocks/blog/single/thumbnail'); ?>
+        <!-- Meta -->
+        <?php get_template_part('library/framework/blocks/blog/single/meta'); ?>
 
-  </section>
+        <!-- Image -->
+        <?php get_template_part('library/framework/blocks/blog/single/thumbnail'); ?>
 
-  <!--Article-->
-  <article class="post-listing" id="the-post">
-    <div class="post-inner">
+        <hr>
 
-      <!--Entry-->
-      <div class="entry">
+        <!-- Entry -->
+        <div class="entry">
 
-        <!--/Content-->
-        <?php the_content(); ?>
+          <!-- Content -->
+          <?php the_content(); ?>
 
-        <!--/Pagination-->
-        <?php wp_link_pages(array('before' => '<div class="page-link">' . __ti('Pages:'), 'after' => '</div>')); ?>
+          <!-- Pagination -->
+          <?php wp_link_pages(array('before' => '<div class="page-link">' . __ti('Pages:'), 'after' => '</div>')); ?>
 
-        <!--/Edit-->
-        <?php edit_post_link(__ti('Edit'), '<span class="edit-link">', '</span>'); ?>
+          <hr>
 
-      </div>
+          <!-- Edit link-->
+          <?php edit_post_link(__ti('Edit'), '<span class="edit-link">', '</span>'); ?>
 
-      <!--/Share-->
-      <?php get_template_part('library/framework/blocks/blog/single/share'); ?>
+        </div><!--./entry-->
 
-      <div class="clear"></div>
+        <!-- Share -->
+        <?php get_template_part('library/framework/blocks/blog/single/share'); ?>
 
-    </div>
+        <div class="clear"></div>
+
+      </div><!--./post-inner-->
+    </div><!--./post-listing-->
 
     <?php
     # End of Post action ----------
@@ -80,8 +73,7 @@
   </article>
 
   <!--/Author-->
-  <?php get_template_part('library/framework/blocks/blog/single/author'); ?>
-
+  <?php get_template_part('library/framework/blocks/common/author'); ?>
 
   <!--/Navigation-->
   <?php if (tie_get_option('post_nav')): ?>
@@ -98,7 +90,11 @@
 
 <?php endwhile; ?>
 
-  </div>
+  <div class="clear"></div>
+  </div><!--/.content-->
 
+  <!-- Sidebar -->
 <?php get_sidebar(); ?>
+
+  <!-- Footer -->
 <?php get_footer(); ?>

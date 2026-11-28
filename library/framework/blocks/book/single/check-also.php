@@ -1,4 +1,4 @@
-<?php global $post;
+<?php
 /**
  * Template Name:      Biblioteca Enigmas
  * Theme URI:          https://github.com/gcamarenaprog/bibliotecaenigmas
@@ -8,12 +8,10 @@
  * Path:               /library/framework/blocks/book/single/
  * File name:          check-also.php
  * Description:        This file shows the check also section of the single book page.
- * Date:               16-04-2026
+ * Date:               30-09-2026 :)
  */
-?>
 
-<?php
-global $post_id, $check_also_position;
+global $post, $post_id, $check_also_position;
 
 $isVisibleChekAlso = true;
 $currentPostId = $post->ID;
@@ -62,15 +60,15 @@ if (!empty($idsGenresOfCurrentPost)) {
 
 # Query of 10 posts with the selected genre
   $args = array(
-    'post_type' => 'book',
-    'posts_per_page' => 10,
-    'tax_query' => array(
-      array(
-        'taxonomy' => 'genre',
-        'field' => 'term_id',
-        'terms' => $selectedGenre,
+      'post_type' => 'book',
+      'posts_per_page' => 10,
+      'tax_query' => array(
+          array(
+              'taxonomy' => 'genre',
+              'field' => 'term_id',
+              'terms' => $selectedGenre,
+          ),
       ),
-    ),
   );
 
   $query = new WP_Query($args);
@@ -101,9 +99,6 @@ if (!empty($idsGenresOfCurrentPost)) {
 # Get book or multimedia post data
     $fullTitle = get_the_title($selectedPost);
     $title = getTitle($fullTitle);
-    $subtitle = getSubtitle($fullTitle);
-    $writer = get_the_taxonomies($selectedPost);
-    $writer = cleanWriterTextOfTaxonomies($writer);
 
 # Get thumbnail image url
     $imageUrl = getThumbnailUrl('tie-book', $selectedPost);
@@ -112,80 +107,58 @@ if (!empty($idsGenresOfCurrentPost)) {
     if (!$imageUrl) {
       $imageUrl = $noCover;
     }
-  }else {
+  } else {
     $isVisibleChekAlso = false;
   }
 }
 
-if(!isset($selectedPost)){
+if (!isset($selectedPost)) {
   $isVisibleChekAlso = false;
 }
 ?>
 
 <?php if ($isVisibleChekAlso): ?>
+
   <section>
-    <div id="check-also-box"
-         class=" tb-book-check-also-width post-listing check-also-<?php echo $check_also_position ?> show-check-also">
+    <div id="check-also-box" class="post-listing check-also-<?php echo $check_also_position ?> show-check-also" style="width: 163px !important;">
       <a href="#" id="check-also-close"><i class="fa fa-close"></i></a>
 
-      <!-- Title section /-->
+      <!-- Content -->
       <section>
-        <div class="block-head">
-          <h1><?php _eti('Check Also'); ?></h1>
-        </div>
-      </section>
+        <div class="tb-check-also">
 
-      <!-- Content /-->
-      <section>
-        <div class="row_ align_-items-center">
-          <div class="col_-12 text-center">
+          <!-- Check also title -->
+          <h1 class="tb-also-right">
+            <span class="tb-span-title">
+              <?php _eti('Check Also'); ?>
+            </span>
+          </h1>
 
-            <article>
+          <?php if (function_exists("has_post_thumbnail") && has_post_thumbnail()) : ?>
+            <?php $be_theme_check = get_post_meta($selectedPost, 'be_theme_check', true); ?>
 
-              <div class="tb-book-check-also">
-                <?php if (function_exists("has_post_thumbnail") && has_post_thumbnail()) : ?>
-                  <?php $be_theme_check = get_post_meta($selectedPost, 'be_theme_check', true); ?>
+            <!-- Image -->
+            <div class="post-thumbnail tb-check-also-thumb-book <?php echo $classCodeTie ?> tie-appear mr0">
+              <a href="<?php the_permalink($selectedPost) ?>" rel="bookmark">
+                <img src="<?php echo $imageUrl; ?>" alt="<?php the_permalink($selectedPost); ?>">
+                <li class="fa overlay-icon"></li>
+              </a>
+            </div>
 
-                  <!--/Thumbnail image-->
-                  <div class="post-thumbnail tb-book-check-also-thumbnail <?php echo $classCodeTie ?> tie-appear mr0">
-                    <a href="<?php the_permalink($selectedPost) ?>" rel="bookmark">
-                      <img src="<?php echo $imageUrl; ?>" alt="">
-                      <li class="fa overlay-icon"></li>
-                    </a>
-                  </div>
-                <?php endif; ?>
+          <?php endif; ?>
 
-                <!--/Title-->
-                <div class="tb-book-check-also-title-book">
-                  <a class='tb-book-check-also-title-book-text'
-                     href='<?php the_permalink($selectedPost); ?>'
-                     rel='bookmark'>
-                    <?php echo $title; ?>
-                    <span class='tb-book-check-also-paragraph-end'></span>
-                  </a>
-                </div>
-
-                <!--/Subtitle-->
-                <?php if ($subtitle): ?>
-                  <div class="tb-book-check-also-subtitle-book">
-                    <a class='tb-book-check-also-subtitle-book-text'
-                       href='<?php the_permalink($selectedPost); ?>'
-                       rel='bookmark'>
-                      <?php echo $subtitle; ?>
-                      <span class='tb-book-check-also-paragraph-end'></span>
-                    </a>
-                  </div>
-                <?php endif; ?>
-
-              </div>
-
-            </article>
-
+          <!-- Title -->
+          <div class="tb-check-also-title">
+            <a href='<?php the_permalink($selectedPost); ?>'
+               rel='bookmark'>
+              <?php echo $title; ?>
+            </a>
           </div>
-        </div>
+
+        </div><!--/.tb-check-also-->
       </section>
 
-    </div>
+    </div><!--/.post-listing-->
   </section>
 <?php endif; ?>
 <?php //endif; ?>

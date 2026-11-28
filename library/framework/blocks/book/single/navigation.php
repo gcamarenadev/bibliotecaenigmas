@@ -1,84 +1,86 @@
 <?php
-  /**
-   * Template Name:      Biblioteca Enigmas
-   * Theme URI:          https://github.com/gcamarenaprog/bibliotecaenigmas
-   * Description Theme:  Sahifa theme personalized for bibliotecaenigmas.com website!
-   * Author:             Guillermo Camarena
-   * Author URL:         http://gcamarenaprog.com
-   * Path:               /library/framework/blocks/book/single/
-   * File name:          navigation.php
-   * Description:        This file shows the navigation section of the single book page.
-   * Date:               17-02-2026
-   */
+/**
+ * Template Name:      Biblioteca Enigmas
+ * Theme URI:          https://github.com/gcamarenaprog/bibliotecaenigmas
+ * Description Theme:  Sahifa theme personalized for bibliotecaenigmas.com website!
+ * Author:             Guillermo Camarena
+ * Author URL:         http://gcamarenaprog.com
+ * Path:               /library/framework/blocks/book/single/
+ * File name:          navigation.php
+ * Description:        This file shows the navigation section of the single book page.
+ * Date:               30-09-2026 :)
+ */
+
+$previousPost = get_previous_post();
+$nextPost = get_next_post();
 ?>
 
-<?php
-  $previousPost = get_previous_post ();
-  $nextPost = get_next_post ();
-?>
-
-<!--/Content-->
 <section>
-  <div class="post-navigation">
-    
+  <div class="post-navigation mb35" style="margin-top: -10px;">
+
     <?php
-      // Previous
-      if (! empty( $previousPost )) {
-        $fullTitlePreivousPost = $previousPost->post_title; ?>
-        <div class="post-previous">
-          <a href="<?php echo get_permalink ($previousPost); ?>">
-            <?php echo '<span>' . __ti ('Previous') . '</span>'; ?>
-            
-            <?php
-              $fullTitleBook = $previousPost->post_title;;
-              $titleBook = getTitle ($fullTitleBook);
-              $subtitleBook = getSubtitle ($fullTitleBook);
-            ?>
 
-            <!--/Title-->
-            <?php echo getTitle ($fullTitleBook); ?>
+    // Previous post link
+    if (!empty($previousPost)) {
+      $fullTitlePreivousPost = $previousPost->post_title; ?>
+
+      <div class="post-previous">
+        <a href="<?php echo get_permalink($previousPost); ?>">
+          <?php echo '<span>' . __ti('Previous') . '</span>'; ?>
+
+          <?php
+          $fullTitleBook = $previousPost->post_title;;
+          $titleBook = getTitle($fullTitleBook);
+          $subtitleBook = getSubtitle($fullTitleBook);
+          ?>
+
+          <!--/Title-->
+          <?php echo getTitle($fullTitleBook); ?>
+          <span class='tb-navigation-paragraph-end'></span>
+
+          <!--/Subtitle-->
+          <?php if ($subtitleBook): ?>
+            <?php echo getSubtitle($fullTitleBook); ?>
             <span class='tb-navigation-paragraph-end'></span>
+          <?php endif; ?>
 
-            <!--/Subtitle-->
-            <?php if ($subtitleBook): ?>
-              <?php echo getSubtitle ($fullTitleBook); ?>
-              <span class='tb-navigation-paragraph-end'></span>
-            <?php endif; ?>
+        </a>
+      </div><!--/.post-previous-->
 
-          </a>
-        </div><!--/.post-previous-->
-        <?php
-      } else {
-      }
-      
-      // Next
-      if (! empty( $nextPost )) {
-        $fullTitleNextPost = $nextPost->post_title; ?>
-        <div class="post-next">
-          <a href="<?php echo get_permalink ($nextPost); ?>">
-            <?php echo '<span>' . __ti ('Next') . '</span>'; ?>
-            
-            <?php
-              $fullTitleBook = $nextPost->post_title;;
-              $titleBook = getTitle ($fullTitleBook);
-              $subtitleBook = getSubtitle ($fullTitleBook);
-            ?>
+      <?php
+    } else {
+    }
 
-            <!--/Title-->
-            <?php echo getTitle ($fullTitleBook); ?>
+    // Next post link
+    if (!empty($nextPost)) {
+      $fullTitleNextPost = $nextPost->post_title; ?>
+
+      <div class="post-next">
+        <a href="<?php echo get_permalink($nextPost); ?>">
+          <?php echo '<span>' . __ti('Next') . '</span>'; ?>
+
+          <?php
+          $fullTitleBook = $nextPost->post_title;;
+          $titleBook = getTitle($fullTitleBook);
+          $subtitleBook = getSubtitle($fullTitleBook);
+          ?>
+
+          <!-- Title -->
+          <?php echo getTitle($fullTitleBook); ?>
+          <span class='tb-navigation-paragraph-end'></span>
+
+          <!-- Subtitle -->
+          <?php if ($subtitleBook): ?>
+            <?php echo getSubtitle($fullTitleBook); ?>
             <span class='tb-navigation-paragraph-end'></span>
+          <?php endif; ?>
 
-            <!--/Subtitle-->
-            <?php if ($subtitleBook): ?>
-              <?php echo getSubtitle ($fullTitleBook); ?>
-              <span class='tb-navigation-paragraph-end'></span>
-            <?php endif; ?>
+        </a>
+      </div><!--/.post-next-->
 
-          </a>
-        </div><!--/.post-next-->
-        <?php
-      } else {
-      }
+      <?php
+    } else {
+    }
     ?>
 
   </div><!--/.post-navigation-->

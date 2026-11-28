@@ -8,11 +8,9 @@
  * Path:               /library/framework/blocks/book/single/
  * File name:          related.php
  * Description:        This file shows the related section of the single book page.
- * Date:               17-02-2026
+ * Date:               30-09-2026 :)
  */
-?>
 
-<?php
 global $post;
 
 $currentPostId = $post->ID;
@@ -117,75 +115,64 @@ if ($arrayNamesGenresCurrentPost != null) {
 
 <?php if ($visibility) : ?>
 
-  <!--/Title-->
   <section>
-    <div class="tb-head">
-      <h1>= Publicaciones relacionadas =</h1>
-    </div>
-  </section>
+    <div class="tb-main-block">
 
-  <!--Content-->
-  <section>
-    <div class="tb-box">
-      <div class="row_">
+      <!-- Folder box -->
+      <div class="tb-folder">
+        <span></span>
+      </div>
 
-        <?php while ($query_FirstFourPosts->have_posts()) : $query_FirstFourPosts->the_post(); ?>
+      <div class="tb-content">
 
-          <?php
-          # Get data from the book
-          $fullTitleBook = get_the_title();
-          $titleBook = getTitle($fullTitleBook);
-          $subtitleBook = getSubtitle($fullTitleBook);
-          $writerBook = get_the_taxonomies($post->ID);
-          $writerBook = cleanWriterTextOfTaxonomies($writerBook);
-          ?>
+        <!-- Title /-->
+        <section>
+          <h1 class="tb-h1-left">
+        <span class="tb-span-title">
+          RELACIONADOS</span>
+          </h1>
+        </section>
 
-          <div class="col_-xxl-3 col_-xl-3  col_-md-3 col_-sm-3 col_-3 text-center">
+        <hr>
 
-            <article>
+        <div class="row_">
 
-              <!--Thumbnail image-->
-              <div class="tb-book-related-cover">
+          <?php while ($query_FirstFourPosts->have_posts()) : $query_FirstFourPosts->the_post(); ?>
+
+            <?php
+            # Get data from the book
+            $fullTitleBook = get_the_title();
+            $titleBook = getTitle($fullTitleBook);
+            ?>
+
+            <div class="col_-xxl-3 col_-xl-3  col_-md-3 col_-sm-3 col_-3 text-center">
+
+              <!-- Image -->
+
                 <?php if (function_exists("has_post_thumbnail") && has_post_thumbnail()) : ?>
                   <?php $be_theme_check = get_post_meta($post->ID, 'be_theme_check', true); ?>
 
-                  <div class="post-thumbnail <?php echo $classCodeTie; ?> tie-appear mr0">
+                  <!-- Image -->
+                  <div class="post-thumbnail tb-check-also-thumb-book <?php echo $classCodeTie ?> tie-appear mr0" title="<?php echo $titleBook; ?>">
                     <a href="<?php the_permalink(); ?>" rel="bookmark">
                       <img src="<?php echo tie_thumb_src('tie-library'); ?>" alt="">
                       <li class="fa overlay-icon"></li>
                     </a>
                   </div>
+
                 <?php endif; ?>
-              </div>
 
-              <!--/Title-->
-              <div class="tb-book-related-title">
-                <a class='tb-book-related-title-text'
-                   href='<?php the_permalink(); ?>'
-                   rel='bookmark'>
-                  <?php echo $titleBook; ?>
-                  <span class='tb-book-related-paragraph-end'></span>
-                </a>
-              </div>
+            </div><!--/.col_-->
+          <?php endwhile; ?>
 
-              <!--/Subtitle-->
-              <?php if ($subtitleBook): ?>
-                <div class="tb-book-related-subtitle">
-                  <a class='tb-book-related-subtitle-text'
-                     href='<?php the_permalink(); ?>'
-                     rel='bookmark'>
-                    <?php echo $subtitleBook; ?>
-                    <span class='tb-book-related-paragraph-end'></span>
-                  </a>
-                </div>
-              <?php endif; ?>
+        </div><!--/.row_-->
 
-          </div><!--/.col_-->
-        <?php endwhile; ?>
+        <hr>
 
-      </div><!--/.row_-->
-    </div><!--/.tb-box-->
-  </section><!--/Content-->
+      </div><!--/.tb-content-->
+
+    </div><!--/.tb-main-block-->
+  </section>
 
   <div class="clear"></div>
 

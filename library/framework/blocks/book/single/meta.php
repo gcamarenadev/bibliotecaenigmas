@@ -8,26 +8,15 @@
  * Path:               /library/framework/blocks/book/single/
  * File name:          meta.php
  * Description:        This file shows the header section of the single book page.
- * Date:               17-02-2026
+ * Date:               22-11-2026 :)
  */
 ?>
 
 <?php
-$metaFullTitle = '';
-$metaTitle = '';
-$metaSubtitle = '';
+global $post;
+
 $metaGenres = '';
 $metaViews = '';
-
-# Get title and subtitle
-$metaFullTitle = get_the_title();
-if (empty(!$metaFullTitle)) {
-  $metaTitle = getTitle($metaFullTitle);
-  $metaSubtitle = getSubtitle($metaFullTitle);
-} else {
-  $metaTitle = 'No asignado';
-  $metaSubtitle = false;
-}
 
 # Get genres
 $metaGenres = get_the_term_list($post->ID, 'genre', '', ', ', '');
@@ -38,37 +27,26 @@ if (!$metaGenres) {
 # Get views
 $text = __ti('Views');
 $metaViews = tie_views($text);
-
 ?>
 
 <section>
-  <div class="tb-meta-box">
 
-    <!-- Title /-->
-    <h1>= <?php echo $metaTitle; ?> =</h1>
+  <p class="post-meta">
 
-    <!-- Subtitle /-->
-    <?php if ($metaSubtitle) : ?>
-      <h2><?php echo $metaSubtitle; ?></h2>
-    <?php endif; ?>
+    <!-- Genres /-->
+    <span><i class="fa-solid fa-arrow-down-a-z"></i><?php echo $metaGenres ?></span><br>
 
-    <hr class="tb-meta">
+    <!-- Date /-->
+    <?php tie_get_time() ?><br>
 
-    <!-- Meta /-->
-    <p class="post-meta">
+    <!-- Views /-->
+    <?php
+    $text = __ti('Views');
+    echo tie_views($text);
+    ?>
 
-      <!-- Date /-->
-      <?php tie_get_time() ?>
+  </p>
 
-      <!-- Genres /-->
-      <span><i class="fa-solid fa-arrow-down-a-z"></i><?php echo $metaGenres ?></span>
+  <div class="clear"></div>
 
-      <!-- Views /-->
-      <?php echo $metaViews; ?>
-
-    </p>
-
-    <div class="clear"></div>
-
-  </div>
 </section>

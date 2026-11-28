@@ -1,13 +1,15 @@
 <?php
-/*
-Template Name: 	Biblioteca Enigmas - Editorial Taxonomy
-writer: 				Guillermo Camarena
-Section: 				Library
-File name: 			taxonomy-editorial.php
-Date: 					17-05-2024
-Description: 		This file show the editorial taxonomy.
-Changed:				Changed
-*/
+/**
+ * Template Name:     Biblioteca Enigmas - Editorial Taxonomy
+ * Theme URI:         https://github.com/gcamarenaprog/bibliotecaenigmas
+ * Description Theme: Sahifa theme personalized for bibliotecaenigmas.com website!
+ * Author:            Guillermo Camarena
+ * Author URL:        http://gcamarenaprog.com
+ * Path:              /library/
+ * File name:         taxonomy-editorial.php
+ * Description:       This file show the editorial taxonomy.
+ * Date:              05-10-2026 :)
+ */
 ?>
 
 <?php get_header(); ?>
@@ -17,7 +19,7 @@ Changed:				Changed
 <?php get_template_part('library/framework/blocks/taxonomy/query'); ?>
 
   <!-- Blockquote day /-->
-<?php get_template_part('library/framework/blocks/common/blockquote-day'); ?>
+<?php get_template_part('library/framework/blocks/taxonomy/blockquote-day'); ?>
 
   <!-- Table of posts /-->
 <?php get_template_part('library/framework/blocks/taxonomy/list-books'); ?>

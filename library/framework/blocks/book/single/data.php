@@ -8,11 +8,9 @@
  * Path:               /library/framework/blocks/book/single/
  * File name:          data.php
  * Description:        This file shows the data section of the single book page.
- * Date:               16-03-2026
+ * Date:               16-03-2026 :)
  */
-?>
 
-<?php
 global $post;
 
 $metaFullTitle = '';
@@ -183,6 +181,7 @@ if (empty($metaSize)) {
 ?>
 
 <section>
+
   <div class="tb-book-data">
 
     <!-- Title /-->
@@ -268,7 +267,7 @@ if (empty($metaSize)) {
       <hr class="tb-book-data">
     <?php endif; ?>
 
-  </div>
+  </div><!--/.tb-book-data-->
   <div class="clear"></div>
 
 </section>

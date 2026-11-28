@@ -8,7 +8,7 @@
  * Path:               /library/framework/blocks/book/single/
  * File name:          thumbnail.php
  * Description:        This file shows the thumbnail section of the single book page.
- * Date:               17-02-2026
+ * Date:               17-02-2026 :)
  */
 ?>
 
@@ -60,8 +60,8 @@ $subtitle = getSubtitle($fullTitle);
        aria-haspopup="dialog">
       <img src="<?php echo $cover ?>"
            title="<?php echo $title ?>"
-           class="tie-appear">
-      <li class="fa overlay-icon"></li>
+           class="tie-appear"
+           alt="">
     </a>
-  </div>
+  </div><!--/.post-thumbnail-->
 </section>
