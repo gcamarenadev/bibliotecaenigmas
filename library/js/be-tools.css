@@ -1,7 +1,6 @@
 i.be-icon {
-  background-image: url('ico_be.png');
+  background-image: url('icons/ico_be.svg');
 }
-
 
 /* Headings */
 i.be-ico_headings {
@@ -9,171 +8,136 @@ i.be-ico_headings {
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_headings.svg');
+  background-image: url('icons/ico_headings.svg');
 }
 
+i.be-ico_headings_h {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_headings_p.svg');
+}
 i.be-ico_headings_h1 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_headings_h1.svg');
+  background-image: url('icons/ico_headings_h1.svg');
 }
 i.be-ico_headings_h2 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_headings_h2.svg');
+  background-image: url('icons/ico_headings_h2.svg');
 }
 i.be-ico_headings_h3 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_headings_h3.svg');
+  background-image: url('icons/ico_headings_h3.svg');
 }
 i.be-ico_headings_h4 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_headings_h4.svg');
+  background-image: url('icons/ico_headings_h4.svg');
 }
 i.be-ico_headings_h5 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_headings_h5.svg');
+  background-image: url('icons/ico_headings_h5.svg');
 }
 i.be-ico_headings_h6 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_headings_h6.svg');
+  background-image: url('icons/ico_headings_h6.svg');
 }
 
-/* Elements */
-i.be-ico_elements {
+/* Images */
+i.be-ico_img {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_elements.svg');
-}
-i.be-ico_elements_line {
-  width: 13px;
-  height: 21px;
-  text-align: center;
-  text-shadow: none;
-  background-image: url('ico_elements_line.svg');
-}
-i.be-ico_elements_alpha {
-  width: 13px;
-  height: 21px;
-  text-align: center;
-  text-shadow: none;
-  background-image: url('ico_elements_alpha.svg');
+  background-image: url('icons/ico_img.svg');
 }
 
-i.be-ico_elements_phi {
+i.be-ico_img_right {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_elements_phi.svg');
+  background-image: url('icons/ico_img_right.svg');
 }
 
-i.be-ico_elements_mason {
+i.be-ico_img_left {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_elements_mason.svg');
+  background-image: url('icons/ico_img_left.svg');
 }
 
-i.be-ico_elements_table {
+i.be-ico_img_2 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_elements_table.svg');
+  background-image: url('icons/ico_img_2.svg');
 }
 
-
-/* Sections */
-i.be-ico_sections {
+i.be-ico_img_3 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_sections.svg');
+  background-image: url('icons/ico_img_3.svg');
 }
 
-i.be-ico_sections_summary {
+i.be-ico_img_4 {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_sections_summary.svg');
-}
-i.be-ico_sections_references {
-  width: 13px;
-  height: 21px;
-  text-align: center;
-  text-shadow: none;
-  background-image: url('ico_sections_references.svg');
+  background-image: url('icons/ico_img_4.svg');
 }
 
-i.be-ico_sections_digitalization {
+/* Lines */
+i.be-ico_lines {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_sections_digitalization.svg');
+  background-image: url('icons/ico_lines.svg');
 }
-
-i.be-ico_sections_translate {
+i.be-ico_lines_p {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_sections_translate.svg');
+  background-image: url('icons/ico_lines_p.svg');
 }
-
-i.be-ico_sections_update {
+i.be-ico_lines_dotted {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_sections_update.svg');
+  background-image: url('icons/ico_lines_dotted.svg');
 }
-
-
-i.be-ico_sections_gcamarenaprog {
+i.be-ico_lines_dashed {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_sections_gcamarenaprog.svg');
-}
-
-i.be-ico_sections_library {
-  width: 13px;
-  height: 21px;
-  text-align: center;
-  text-shadow: none;
-  background-image: url('ico_sections_library.svg');
-}
-
-i.be-ico_sections_stories {
-  width: 13px;
-  height: 21px;
-  text-align: center;
-  text-shadow: none;
-  background-image: url('ico_sections_stories.svg');
+  background-image: url('icons/ico_lines_dashed.svg');
 }
 
 /* Columns */
@@ -182,7 +146,7 @@ i.be-ico_cols {
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_cols.svg');
+  background-image: url('icons/ico_cols.svg');
 }
 
 i.be-ico_cols_1 {
@@ -190,7 +154,7 @@ i.be-ico_cols_1 {
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_cols_1.svg');
+  background-image: url('icons/ico_cols_1.svg');
 }
 
 i.be-ico_cols_2 {
@@ -198,7 +162,7 @@ i.be-ico_cols_2 {
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_cols_2.svg');
+  background-image: url('icons/ico_cols_2.svg');
 }
 
 i.be-ico_cols_3 {
@@ -206,7 +170,7 @@ i.be-ico_cols_3 {
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_cols_3.svg');
+  background-image: url('icons/ico_cols_3.svg');
 }
 
 i.be-ico_cols_4 {
@@ -214,112 +178,275 @@ i.be-ico_cols_4 {
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_cols_4.svg');
+  background-image: url('icons/ico_cols_4.svg');
 }
 
-/* Images */
-i.be-ico_imgs {
+/* Symbols */
+i.be-ico_symbols {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_imgs.svg');
+  background-image: url('icons/ico_symbols.svg');
 }
-
-i.be-ico_imgs_right {
+i.be-ico_symbols_quotes {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_imgs_right.svg');
+  background-image: url('icons/ico_symbols_quotes.svg');
 }
-
-i.be-ico_imgs_left {
+i.be-ico_symbols_quote_right {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_imgs_left.svg');
+  background-image: url('icons/ico_symbols_quote_right.svg');
 }
-
-i.be-ico_imgs_2 {
+i.be-ico_symbols_quote_left {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_imgs_2.svg');
+  background-image: url('icons/ico_symbols_quote_left.svg');
 }
-
-i.be-ico_imgs_3 {
+i.be-ico_symbols_alpha {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_imgs_3.svg');
+  background-image: url('icons/ico_symbols_alpha.svg');
 }
 
-i.be-ico_imgs_4 {
+i.be-ico_symbols_phi {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_imgs_4.svg');
+  background-image: url('icons/ico_symbols_phi.svg');
 }
 
-/* YouTube */
-i.be-ico_youtube {
+i.be-ico_symbols_threepointed {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_youtube.svg');
+  background-image: url('icons/ico_symbols_threepointed.svg');
 }
 
-i.be-ico_youtube_banner {
+/* Table */
+i.be-ico_table {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_youtube_banner.svg');
+  background-image: url('icons/ico_table.svg');
 }
 
-i.be-ico_youtube_books {
+/* Finals */
+i.be-ico_finals {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_youtube_books.svg');
+  background-image: url('icons/ico_finals.svg');
 }
 
-i.be-ico_youtube_social {
+i.be-ico_finals_update {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_youtube_social.svg');
+  background-image: url('icons/ico_finals_update.svg');
 }
 
-
-i.be-ico_youtube_author {
+i.be-ico_finals_gc {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_youtube_author.svg');
+  background-image: url('icons/ico_finals_gc.svg');
 }
 
-i.be-ico_youtube_data_table {
+i.be-ico_finals_be {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_youtube_data_table.svg');
+  background-image: url('icons/ico_finals_be.svg');
 }
 
-i.be-ico_youtube_update {
+/* Books */
+i.be-ico_books {
   width: 13px;
   height: 21px;
   text-align: center;
   text-shadow: none;
-  background-image: url('ico_youtube_update.svg');
+  background-image: url('icons/ico_books.svg');
+}
+
+i.be-ico_books_summary {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_books_summary.svg');
+}
+
+i.be-ico_books_tech_spe {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_books_tech_spe.svg');
+}
+
+i.be-ico_books_others {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_books_others.svg');
+}
+
+i.be-ico_books_reformatting {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_books_reformatting.svg');
+}
+
+i.be-ico_books_digitalized {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_books_digitalized.svg');
+}
+
+i.be-ico_books_translate {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_books_translate.svg');
+}
+
+i.be-ico_books_reformat {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_books_reformat.svg');
+}
+
+/* Multimedia */
+i.be-ico_multimedia {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_multimedia.svg');
+}
+
+i.be-ico_multimedia_banner {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_multimedia_banner.svg');
+}
+
+i.be-ico_multimedia_author {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_multimedia_author.svg');
+}
+
+i.be-ico_multimedia_books {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_multimedia_books.svg');
+}
+i.be-ico_multimedia_gifts {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_multimedia_gifts.svg');
+}
+
+i.be-ico_multimedia_social {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_multimedia_social.svg');
+}
+
+i.be-ico_multimedia_tech_spe {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_multimedia_tech_spe.svg');
+}
+
+
+/* Blogs */
+i.be-ico_blog {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_blog.svg');
+}
+i.be-ico_blog_table_content {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_blog_table_content.svg');
+}
+i.be-ico_blog_note {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_blog_note.svg');
+}
+i.be-ico_blog_conclusions {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_blog_conclusions.svg');
+}
+i.be-ico_blog_references {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_blog_references.svg');
+}
+
+/* Stories */
+i.be-ico_stories {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_stories.svg');
+}
+i.be-ico_stories_credits {
+  width: 13px;
+  height: 21px;
+  text-align: center;
+  text-shadow: none;
+  background-image: url('icons/ico_stories_credits.svg');
 }
