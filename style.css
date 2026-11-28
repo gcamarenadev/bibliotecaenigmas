@@ -1,4 +1,6 @@
 @charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
 /***************************************
 	Theme Name: Sahifa
 	Theme URI: http://themes.tielabs.com/sahifa/
@@ -12,6 +14,11 @@
 	Tags: two-columns, fluid-layout, fixed-layout, custom-background, threaded-comments, translation-ready, custom-menu
 ***************************************/
 
+.special-elite-regular {
+	font-family: "Special Elite", system-ui;
+	font-weight: 400;
+	font-style: normal;
+}
 /**
  * Main Styles
  * -----------------------------------------------------------------------------
@@ -42,7 +49,7 @@ html {
 body {
 	background: #FFF url(images/patterns/body-bg7.png);
 	color: #333;
-	font-family: 'Droid Sans', Arial, Verdana, sans-serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	font-size: 13px;
 }
 
@@ -362,7 +369,7 @@ a.bp-title-button:hover {
 #buddypress .item-body h4,
 #buddypress #item-body h4{
 	font-size: 22px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 }
 
 
@@ -1689,7 +1696,7 @@ a.tie-cart span.shooping-count {
 	padding: 8px 10px 0;
 	height: 32px;
 	color: #FFF;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	font-size: 14pt;
 }
 
@@ -1853,7 +1860,7 @@ body.error404 .post-title {
 	float: left;
 	margin-right: 10px;
 	font-size: 22px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 }
 
 .cat-box-title h2 a {
@@ -2412,7 +2419,7 @@ a.more-link {
 	float: left;
 	margin-right: 10px;
 	font-size: 26px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	color: #000;
 }
 
@@ -2492,7 +2499,6 @@ a.rss-cat-icon {
 }
 
 .single-post-caption {
-	color: #555;
 	padding: 7px;
 	text-align: center;
 	font-style: italic;
@@ -2673,7 +2679,7 @@ a.go-to-the-post:hover {
 }
 
 .post-title {
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	margin-bottom: 10px;
 	font-size: 28px;
 }
@@ -3036,7 +3042,7 @@ p.post-meta span {
 	float: left;
 	color: #FFF;
 	padding: 0 9px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	font-size: 14pt;
 	height: 45px;
 	line-height: 50px;
@@ -3314,7 +3320,7 @@ blockquote p {
 	float: left;
 	margin-right: 10px;
 	font-size: 22px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 }
 
 #related_posts .post-listing,
@@ -3595,7 +3601,7 @@ blockquote p {
 	float: left;
 	margin-right: 10px;
 	font-size: 20px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 }
 
 .widget-top h4 a {
@@ -4834,7 +4840,7 @@ p.welcome-text {
 .weather_name {
 	font-size: 24pt;
 	margin-bottom: 10px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 }
 
 .weather_desc {
@@ -5803,7 +5809,7 @@ html[xmlns] .slides {
 .full-width .content .slider-caption h2 {
 	color: #FFF;
 	font-size: 35px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 }
 
 .slider-caption h2,
@@ -5918,7 +5924,7 @@ html[xmlns] .slides {
 .ei-title h2 {
 	color: #b5b5b5;
 	font-size: 35px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	background: #000;
 	float: right;
 	padding: 5px;
@@ -5995,7 +6001,7 @@ html[xmlns] .slides {
 	max-height: 100px;
 	height: auto;
 	-ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
-	-webkit-box-reflect: below 0px -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(50%, transparent), to(rgba(255, 255, 255, 0.3)));
+	-webkit-box-reflect: below 0 -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(50%, transparent), to(rgba(255, 255, 255, 0.3)));
 	-webkit-transition: all 0.4s ease;
 	   -moz-transition: all 0.4s ease;
 		-ms-transition: all 0.4s ease;
@@ -6040,13 +6046,13 @@ html[xmlns] .slides {
 .sitemap-col h2 {
 	color: #111;
 	font-size: 24px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	border-bottom: 1px solid #e9e9e9;
 	padding-bottom: 5px;
 }
 
 .sitemap-col ul {
-	padding-left: 0px;
+	padding-left: 0;
 	margin-left: 0;
 }
 
@@ -6076,7 +6082,7 @@ ul.authors-wrap li {
 ul.authors-wrap li h3 {
 	font-size: 22px;
 	text-transform: capitalize;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 	margin: 0 0 5px;
 }
 
@@ -6421,7 +6427,7 @@ ul.timeline li.timeline-post:before {
 
 .footer-widget-top h4 {
 	font-size: 22px;
-	font-family: BebasNeueRegular, arial, Georgia, serif;
+	font-family: "Special Elite", system-ui, Arial, Verdana, sans-serif !important;
 }
 
 .footer-widget-container {
