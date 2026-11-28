@@ -97,15 +97,13 @@ library
 | | |   |_ tumbnail.php                   This file shows the thumbnail section of the single book page.
 | | |
 | | |_ home                               This directory contains the files for the sections of the home page.
-| | | |_ blockquote-day.php               This file shows the blockquote day section in home page.
-| | | |_ breaking-news.php                This file shows the breaking news section in home page.
-| | | |_ buttons.php                      This file shows the buttons section in home page.
-| | | |_ information.php                  This file shows the information section in home page.
-| | | |_ last-post-book.php               This file shows the last post book section in home page.
-| | | |_ last-post-fortean-blog.php       This file shows the last post fortean blog section in home page.
-| | | |_ last-post-media.php              This file shows the last post media section in home page.
-| | | |_ last-post-writer-blog.php        This file shows the last post writer blog section in home page.
+| | | |_ books.php                        This file shows the last post book section in home page.
+| | | |_ fortean-blog.php                 This file shows the last post fortean blog section in home page.
+| | | |_ multimedia.php                   This file shows the last post media section in home page.
+| | | |_ statements.php                    This file shows the statements section in home page.
+| | | |_ stories.php                      This file shows the stories section in home page.
 | | | |_ welcome.php                      This file shows the welcome section in home page.
+| | | |_ writer-blog.php                  This file shows the last post writer blog section in home page.
 | | |
 | | |_ quotes                             This directory contains the files for the sections of the quotes page.
 | | | |_ search.php                       This file shows a search quotes page.
