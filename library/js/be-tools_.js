@@ -1465,6 +1465,13 @@
                             }
                         },
                         {
+                            text: '—',
+                            icon: ' be-ico_symbols_dash',
+                            onclick: function () {
+                                editor.insertContent('—');
+                            }
+                        },
+                        {
                             text: 'Δ',
                             icon: ' be-ico_symbols_alpha',
                             onclick: function () {
